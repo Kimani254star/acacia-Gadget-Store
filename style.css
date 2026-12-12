@@ -2726,3 +2726,15 @@ html.dark { color-scheme: dark; }
 #theme-toggle { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 45; width: 2.75rem; height: 2.75rem; border-radius: 9999px; border: 1px solid rgb(128 128 128 / .4); background: #111827; color: #fff; font-size: 1.15rem; box-shadow: 0 6px 20px rgb(0 0 0 / .3); cursor: pointer; }
 html.dark #theme-toggle, html:not(.light).cask #theme-toggle { background: #f8fafc; color: #111827; }
 #toast-container { bottom: 4.75rem; }
+
+/* Social links beside the theme button */
+#social-links { position: fixed; right: 4.5rem; bottom: 1.25rem; z-index: 45; display: flex; gap: .5rem; }
+#social-links a { width: 2.75rem; height: 2.75rem; display: grid; place-items: center; border-radius: 9999px; color: #fff; border: 1px solid rgb(255 255 255 / .35); box-shadow: 0 6px 20px rgb(0 0 0 / .3); }
+#social-links a:hover { transform: translateY(-2px); }
+#social-links svg { width: 1.25rem; height: 1.25rem; }
+@media (max-width: 640px) {
+  #social-links { right: 3.9rem; bottom: .75rem; gap: .35rem; }
+  #social-links a, #theme-toggle { width: 2.25rem; height: 2.25rem; }
+  #social-links svg { width: 1rem; height: 1rem; }
+  #theme-toggle { right: .75rem; bottom: .75rem; }
+}
