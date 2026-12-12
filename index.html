@@ -1,1576 +1,595 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Haven Tech & Electronics Store</title>
-
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
-
-<style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family: 'Cambria', sans-serif;
-}
-
-body{
-    background:#f8f6f6;
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-}
-
-.topbar{
-    background:#0f172a;
-    color:#fff;
-    padding:15px 40px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-}
-
-.logo{
-    font-size:24px;
-    font-weight:bold;
-    cursor: pointer;
-    user-select: none;
-    color: #2563eb;
-}
-
-.logo span {
-    color: #fff;
-}
-
-.nav{
-    display:flex;
-    gap:20px;
-    align-items: center;
-}
-
-.nav a{
-    color:#fff;
-    text-decoration:none;
-    font-size:14px;
-    display:flex;
-    align-items:center;
-    gap:8px;
-    transition:0.3s;
-    padding: 6px 12px;
-    border-radius: 4px;
-}
-
-.nav a:hover, .nav a.active-nav{
-    color:#fff;
-    background: #2563eb;
-}
-
-.cart-icon-btn {
-    background: #2563eb;
-    color: #fff;
-    border: none;
-    padding: 8px 15px;
-    border-radius: 20px;
-    cursor: pointer;
-    font-weight: bold;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.container{
-    display:flex;
-    gap:25px;
-    padding:30px;
-    flex: 1;
-}
-
-.sidebar{
-    width:280px;
-    background:#fff;
-    padding:20px;
-    border-radius:10px;
-    height:fit-content;
-    box-shadow:0 2px 10px rgba(0,0,0,0.08);
-}
-
-.sidebar h3{
-    margin-bottom:15px;
-    color: #0f172a;
-    border-bottom: 2px solid #f0f0f0;
-    padding-bottom: 8px;
-}
-
-.filter-group{
-    margin-bottom:15px;
-}
-
-.filter-group label{
-    display:block;
-    margin-bottom:6px;
-    font-size:13px;
-    font-weight: bold;
-    color: #444;
-}
-
-.filter-group input,
-.filter-group select{
-    width:100%;
-    padding:10px;
-    border:1px solid #ddd;
-    border-radius:6px;
-    font-size: 13px;
-}
-
-.price-inputs {
-    display: flex;
-    gap: 8px;
-}
-
-.apply-btn, .clear-btn{
-    width:100%;
-    background:#0f172a;
-    color:#fff;
-    border:none;
-    padding:12px;
-    border-radius:6px;
-    cursor:pointer;
-    font-weight:bold;
-    margin-bottom: 8px;
-    transition: 0.3s;
-}
-
-.clear-btn { background: #666; }
-.apply-btn:hover{ background:#2563eb; }
-.clear-btn:hover{ background:#444; }
-
-.content{ flex:1; }
-
-.search-bar{
-    background:#fff;
-    padding:18px;
-    border-radius:10px;
-    display:flex;
-    gap:15px;
-    margin-bottom:25px;
-    box-shadow:0 2px 10px rgba(0,0,0,0.08);
-}
-
-.search-bar input{
-    flex:1;
-    padding:12px;
-    border:1px solid #ddd;
-    border-radius:6px;
-}
-
-.search-btn{
-    background:#2563eb;
-    color:#fff;
-    border:none;
-    padding:12px 25px;
-    border-radius:6px;
-    cursor:pointer;
-    font-weight:bold;
-}
-
-.item-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
-    gap:20px;
-}
-
-.item-card{
-    background:#fff;
-    border-radius:10px;
-    overflow:hidden;
-    box-shadow:0 2px 12px rgba(0,0,0,0.08);
-    transition:0.3s;
-    display: flex;
-    flex-direction: column;
-}
-
-.item-card:hover{ transform:translateY(-5px); }
-
-.item-image{
-    width:100%;
-    height:220px;
-    object-fit:cover;
-}
-
-.card-body{
-    padding:18px;
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-}
-
-.item-title{
-    font-size:17px;
-    font-weight:bold;
-    margin-bottom:6px;
-    color: #111;
-}
-
-.stars {
-    color: #f39c12;
-    font-size: 13px;
-    margin-bottom: 8px;
-}
-
-.item-info{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:8px;
-    font-size:12px;
-    color:#666;
-    margin-bottom:15px;
-    background: #fdfdfd;
-    padding: 8px;
-    border-radius: 6px;
-    border: 1px solid #f0f0f0;
-}
-
-.card-buttons{
-    display:grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap:6px;
-    margin-top: auto;
-}
-
-.inquiry-btn, .view-btn, .add-cart-btn{
-    border:none;
-    padding:9px 5px;
-    border-radius:6px;
-    cursor:pointer;
-    font-weight:bold;
-    font-size: 12px;
-    text-align: center;
-}
-
-.add-cart-btn { background: #27ae60; color: #fff; }
-.inquiry-btn{ background:#0f172a; color:#fff; }
-.view-btn{ background:#2563eb; color:#fff; }
-
-.inquiry-btn:hover, .view-btn:hover, .add-cart-btn:hover{ opacity:0.9; }
-
-
-.modal{
-    position:fixed;
-    inset:0;
-    background:rgba(0,0,0,0.8);
-    display:none;
-    justify-content:center;
-    align-items:center;
-    z-index:999;
-    padding:20px;
-}
-
-.modal-content{
-    background:#fff;
-    width:100%;
-    max-width:850px;
-    border-radius:10px;
-    overflow:hidden;
-    position:relative;
-    max-height:95vh;
-    overflow-y:auto;
-}
-
-.close-modal{
-    position:absolute;
-    top:15px;
-    right:15px;
-    width:35px;
-    height:35px;
-    border:none;
-    border-radius:50%;
-    background:#0f172a;
-    color:#fff;
-    cursor:pointer;
-    z-index:10;
-}
-
-.modal-gallery{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:15px;
-    padding:20px;
-}
-
-.main-image img{
-    width:100%;
-    height:280px;
-    object-fit:cover;
-    border-radius:10px;
-}
-
-.related-section {
-    padding: 20px;
-    background: #f9f9f9;
-    border-top: 1px solid #eee;
-}
-
-.related-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 12px;
-    margin-top: 10px;
-}
-
-.related-card {
-    background: #fff;
-    padding: 10px;
-    border-radius: 8px;
-    border: 1px solid #ddd;
-    text-align: center;
-    cursor: pointer;
-}
-
-.related-card img {
-    width: 100%;
-    height: 100px;
-    object-fit: cover;
-    border-radius: 6px;
-}
-
-
-.payment-methods {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    margin: 15px 0;
-}
-
-.payment-method-card {
-    border: 2px solid #ddd;
-    border-radius: 8px;
-    padding: 12px;
-    text-align: center;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.payment-method-card.active {
-    border-color: #2563eb;
-    background: #eff6ff;
-}
-
-/* Admin Styles */
-.admin-sidebar-menu {
-    list-style: none;
-    margin-top: 10px;
-}
-
-.admin-sidebar-menu li {
-    padding: 12px 15px;
-    margin-bottom: 8px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-weight: bold;
-    color: #333;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    transition: 0.2s;
-}
-
-.admin-sidebar-menu li:hover, .admin-sidebar-menu li.active-admin-tab {
-    background: #2563eb;
-    color: #fff;
-}
-
-.admin-panel-card {
-    background: #fff;
-    padding: 30px;
-    border-radius: 10px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
-    min-height: 400px;
-}
-
-.admin-panel-card h2 {
-    margin-bottom: 20px;
-    border-bottom: 2px solid #efefef;
-    padding-bottom: 10px;
-    color: #111;
-}
-
-.admin-data-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 15px;
-}
-
-.admin-data-table th, .admin-data-table td {
-    padding: 12px;
-    text-align: left;
-    border-bottom: 1px solid #eee;
-}
-
-.admin-data-table th {
-    background: #f9f9f9;
-    font-weight: bold;
-}
-
-.status-badge {
-    padding: 4px 8px;
-    border-radius: 4px;
-    font-size: 12px;
-    font-weight: bold;
-}
-
-.status-success { background: #e6f4ea; color: #137333; }
-.status-pending { background: #ffeec2; color: #b06000; }
-
-.action-btn {
-    border: none;
-    padding: 6px 10px;
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 12px;
-    font-weight: bold;
-    margin-right: 4px;
-}
-.btn-edit { background: #2980b9; color: #fff; }
-.btn-delete { background: #c0392b; color: #fff; }
-
-.page-section {
-    background: #fff;
-    padding: 30px;
-    border-radius: 10px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
-    margin-bottom: 20px;
-}
-
-.floating-social-container {
-    position: fixed;
-    bottom: 25px;
-    right: 25px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    z-index: 1000;
-}
-
-.floating-btn {
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: #fff;
-    font-size: 22px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    text-decoration: none;
-}
-
-.floating-btn:hover {
-    transform: scale(1.1);
-    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.35);
-}
-
-.btn-whatsapp {
-    background-color: #25d366;
-}
-
-.btn-instagram {
-    background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
-}
-
-.btn-facebook {
-    background-color: #1877f2;
-}
-
-.btn-x {
-    background-color: #000000;
-}
-
-footer {
-    background: #0f172a;
-    color: #fff;
-    margin-top: auto;
-    padding: 40px 40px 20px 40px;
-}
-
-.footer-content {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 30px;
-    max-width: 1200px;
-    margin: 0 auto;
-}
-
-.footer-section h4 {
-    font-size: 16px;
-    margin-bottom: 15px;
-    text-transform: uppercase;
-    color: #2563eb;
-}
-
-.footer-section p, .footer-section ul li a {
-    font-size: 14px;
-    color: #bbb;
-    text-decoration: none;
-    line-height: 1.6;
-}
-
-.footer-section ul { list-style: none; }
-
-.footer-bottom {
-    text-align: center;
-    margin-top: 40px;
-    padding-top: 20px;
-    border-top: 1px solid #333;
-    font-size: 13px;
-    color: #888;
-}
-
-@media(max-width:900px){
-    .container{ flex-direction:column; }
-    .sidebar{ width:100%; }
-    .search-bar{ flex-direction:column; }
-    .modal-gallery{ grid-template-columns:1fr; }
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoltGrid Tech | Smartphones, Laptops, Printers & Multi-Currency IT Storefront</title>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-cobalt-600 selection:text-white overflow-x-hidden">
 
-<div class="topbar">
-    <div class="logo" id="mainLogo" title="Click to open Admin Login">HAVEN <span>TECH & ELECTRONICS</span></div>
-    <div class="nav" id="mainNavbar">
-        <a href="#" class="active-nav" onclick="showPage('storefront', this)"><i class="fa fa-store"></i> Storefront</a>
-        <a href="#" onclick="showPage('laptops', this)"><i class="fa fa-laptop"></i> Laptops</a>
-        <a href="#" onclick="showPage('phones', this)"><i class="fa fa-mobile-screen-button"></i> Phones</a>
-        <a href="#" onclick="showPage('printers', this)"><i class="fa fa-print"></i> Printers</a>
-        <a href="#" onclick="showPage('accessories', this)"><i class="fa fa-headphones"></i> Accessories</a>
-        <a href="#" onclick="showPage('delivery', this)"><i class="fa fa-truck"></i> Delivery</a>
-        <a href="#" onclick="showPage('contact', this)"><i class="fa fa-envelope"></i> Contact</a>
-        <button class="cart-icon-btn" onclick="openCartModal()">
-            <i class="fa fa-shopping-cart"></i> Cart (<span id="cartCount">0</span>)
-        </button>
-    </div>
-</div>
+    <!-- Toast Notification Container (Replaces alert()) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-<div class="container" id="publicContainer">
-   
-    <div class="sidebar" id="mainFilterSidebar">
-        <h3><i class="fa fa-filter"></i> Tech Filters</h3>
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-obsidian-950/60 backdrop-blur-xs z-30 hidden lg:hidden"></div>
 
-        <div class="filter-group">
-            <label>Search Keyword</label>
-            <input type="text" id="filterKeyword" placeholder="e.g. MacBook, LaserJet, iPhone">
-        </div>
+    <div class="flex min-h-screen relative">
 
-        <div class="filter-group">
-            <label>Category</label>
-            <select id="filterCategory">
-                <option value="All">All Categories</option>
-                <option value="Laptops">Laptops & Notebooks</option>
-                <option value="Phones">Smartphones & Tablets</option>
-                <option value="Printers">Printers & Scanners</option>
-                <option value="Accessories">Accessories & Audio</option>
-            </select>
-        </div>
-
-        <div class="filter-group">
-            <label>Price Range (KSh)</label>
-            <div class="price-inputs">
-                <input type="number" id="filterMinPrice" placeholder="Min">
-                <input type="number" id="filterMaxPrice" placeholder="Max">
-            </div>
-        </div>
-
-        <div class="filter-group">
-            <label>Brand</label>
-            <select id="filterBrand">
-                <option value="All">All Brands</option>
-                <option value="Apple">Apple</option>
-                <option value="Dell">Dell</option>
-                <option value="HP">HP</option>
-                <option value="Samsung">Samsung</option>
-                <option value="Sony">Sony</option>
-                <option value="Epson">Epson</option>
-            </select>
-
-        </div>
-
-        <div class="filter-group">
-            <label>Condition</label>
-            <select id="filterCondition">
-                <option value="All">All Conditions</option>
-                <option value="Brand New">Brand New (Sealed)</option>
-                <option value="Refurbished">Refurbished / Ex-UK</option>
-            </select>
-        </div>
-
-        <div class="filter-group">
-            <label>Warranty</label>
-            <select id="filterWarranty">
-                <option value="All">Any Warranty</option>
-                <option value="1 Year">1 Year Official Warranty</option>
-                <option value="6 Months">6 Months Dealer Warranty</option>
-            </select>
-        </div>
-
-        <div class="filter-group">
-            <label><input type="checkbox" id="filterInStockOnly"> In Stock Only</label>
-        </div>
-
-        <button class="apply-btn" onclick="applyFilters()">Apply Filters</button>
-        <button class="clear-btn" onclick="resetFilters()">Reset Filters</button>
-    </div>
-
-    <div class="content">
-        <div class="search-bar" id="topSearchSection">
-            <input type="text" id="topSearchBar" placeholder="Search laptops, smartphones, printers or gadgets...">
-            <button class="search-btn" onclick="topSearch()">Search</button>
-        </div>
-
-        <div id="catalogSection">
-            <h2 id="pageSectionTitle" style="margin-bottom:15px; color:#0f172a;">Featured Electronics</h2>
-            <div class="item-grid" id="itemGrid"></div>
-        </div>
-
-        <div id="deliverySection" class="page-section" style="display:none;">
-            <h2><i class="fa fa-truck"></i> Express Tech Delivery</h2>
-            <p style="margin: 10px 0 20px 0; color:#555;">Fast, secure, insured transit for all your electronic gadgets and home office printers.</p>
+        <!-- COLLAPSIBLE LEFT SIDEBAR -->
+        <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-[296px] bg-obsidian-900 text-slate-100 flex flex-col transition-all duration-300 -translate-x-full lg:translate-x-0 border-r border-slate-800 shrink-0 shadow-2xl lg:shadow-none">
             
-            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap:20px; margin-bottom: 25px;">
-                <div style="background:#eff6ff; padding:20px; border-radius:8px; border:1px solid #bfdbfe;">
-                    <h3 style="color:#2563eb;"><i class="fa fa-bolt"></i> Same-Day Courier</h3>
-                    <p style="font-size:14px; margin-top:5px; color:#444;">Delivered safely within 2 hours across Nairobi metropolitan area.</p>
+            <!-- Brand Header + Collapse Toggle -->
+            <div class="p-5 border-b border-slate-800 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-3 min-w-0 cursor-pointer" onclick="switchNav('catalog')">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cobalt-500 to-cobalt-700 flex items-center justify-center text-white shrink-0 shadow-lg shadow-cobalt-600/30">
+                        <!-- Custom Circuit Bolt SVG Logo -->
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                        </svg>
+                    </div>
+                    <div class="sidebar-label truncate">
+                        <span class="font-extrabold text-xl tracking-tight text-white block leading-none">VoltGrid</span>
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-cobalt-400 font-semibold mt-1 block">IT & Hardware Direct</span>
+                    </div>
                 </div>
-                <div style="background:#f4f4f4; padding:20px; border-radius:8px;">
-                    <h3 style="color:#0f172a;"><i class="fa fa-box"></i> Insured Countrywide Shipping</h3>
-                    <p style="font-size:14px; margin-top:5px; color:#444;">Dispatched via leading couriers with parcel tracking and insurance.</p>
-                </div>
+
+                <!-- Desktop Rail Collapse Button -->
+                <button onclick="toggleDesktopRail()" id="rail-collapse-btn" title="Collapse Sidebar" class="hidden lg:flex p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">
+                    <i data-lucide="panel-left-close" class="w-4 h-4"></i>
+                </button>
+                <!-- Mobile Close Button -->
+                <button onclick="toggleMobileSidebar(false)" class="lg:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
             </div>
 
-            <form onsubmit="event.preventDefault(); alert('Delivery quote calculated! Dispatch agent will call you.');" style="display:grid; gap:12px; max-width:500px;">
-                <h3>Calculate Estimated Shipping</h3>
-                <select style="padding:10px; border-radius:6px; border:1px solid #ddd;" required>
-                    <option value="">Select Region</option>
-                    <option>Nairobi Zone A (CBD, Westlands, Upperhill) - KSh 300</option>
-                    <option>Nairobi Zone B (Karen, Thika Road, Embakasi) - KSh 500</option>
-                    <option>Upcountry Major Towns (Mombasa, Kisumu, Nakuru) - KSh 800</option>
-                </select>
-                <input type="text" placeholder="Building / Street Address" required style="padding:10px; border-radius:6px; border:1px solid #ddd;">
-                <button type="submit" class="apply-btn">Check Express Rates</button>
-            </form>
-        </div>
-
-        <!-- Contact Section -->
-        <div id="contactSection" class="page-section" style="display:none;">
-            <h2><i class="fa fa-envelope"></i> Contact Tech Support & Sales</h2>
-            <p style="margin-bottom:20px; color:#666;">Need corporate IT supply, printer servicing, or custom laptop configurations? Reach out to us!</p>
-            
-            <form onsubmit="event.preventDefault(); alert('Inquiry received! Our tech specialists will reply promptly.');" style="display:grid; gap:15px; max-width:600px;">
-                <input type="text" placeholder="Your Name" required style="padding:12px; border:1px solid #ddd; border-radius:6px;">
-                <input type="email" placeholder="Your Email Address" required style="padding:12px; border:1px solid #ddd; border-radius:6px;">
-                <input type="tel" placeholder="Phone Number" style="padding:12px; border:1px solid #ddd; border-radius:6px;">
-                <textarea rows="5" placeholder="Specify requirements, model numbers, or corporate bulk order quotes..." required style="padding:12px; border:1px solid #ddd; border-radius:6px;"></textarea>
-                <button type="submit" class="apply-btn">Send Inquiry</button>
-            </form>
-        </div>
-    </div>
-</div>
-
-<div class="container" id="adminContainer" style="display: none;">
-    <div class="sidebar">
-        <h3>Admin Controls</h3>
-        <ul class="admin-sidebar-menu">
-            <li class="active-admin-tab" onclick="switchAdminTab('revenue')"><i class="fa fa-wallet"></i> Revenue & Sales</li>
-            <li onclick="switchAdminTab('invoice')"><i class="fa fa-file-invoice-dollar"></i> Invoices</li>
-            <li onclick="switchAdminTab('commission')"><i class="fa fa-percentage"></i> Staff Commission</li>
-            <li onclick="switchAdminTab('products')"><i class="fa fa-boxes"></i> Tech Inventory</li>
-            <li onclick="switchAdminTab('settings')"><i class="fa fa-sliders-h"></i> Settings</li>
-        </ul>
-    </div>
-    
-    <div class="content">
-        <div id="panel-revenue" class="admin-panel-card">
-            <h2>Store Revenue Overview</h2>
-            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:20px;">
-                <div style="background:#f4f4f4; padding:20px; border-radius:8px;">
-                    <p style="color:#666; font-size:14px;">Gross Store Sales</p>
-                    <h3 id="revenueGrossSales" style="font-size:24px; margin-top:5px; color:#0f172a;">KSh 0</h3>
-                </div>
-                <div style="background:#f4f4f4; padding:20px; border-radius:8px;">
-                    <p style="color:#666; font-size:14px;">Staff Commission Payouts</p>
-                    <h3 id="revenueCommissionsPaid" style="font-size:24px; margin-top:5px; color:#2563eb;">KSh 0</h3>
-                </div>
-            </div>
-        </div>
-
-        <div id="panel-invoice" class="admin-panel-card" style="display: none;">
-            <h2>Invoices Management</h2>
-            <button class="apply-btn" style="width: auto; padding: 10px 20px; margin-bottom:15px;" onclick="openInvoiceModal()">+ Create New Invoice</button>
-            <table class="admin-data-table">
-                <thead>
-                    <tr><th>Invoice ID</th><th>Customer</th><th>Product</th><th>Sales Rep</th><th>Amount</th><th>Status</th><th>Actions</th></tr>
-                </thead>
-                <tbody id="adminInvoiceTableBody"></tbody>
-            </table>
-        </div>
-
-        <div id="panel-commission" class="admin-panel-card" style="display: none;">
-            <h2>Sales Representative Commission</h2>
-            <table class="admin-data-table">
-                <thead>
-                    <tr><th>Staff Member</th><th>Role</th><th>Sales Volume</th><th>Commission Rate</th><th>Earned Payout</th></tr>
-                </thead>
-                <tbody id="adminCommissionTableBody"></tbody>
-            </table>
-        </div>
-
-        <div id="panel-products" class="admin-panel-card" style="display: none;">
-            <h2>Electronics Catalog Inventory</h2>
-            <button class="apply-btn" style="width: auto; padding: 10px 20px; margin-bottom:15px;" onclick="openAddProductModal()">+ Add New Product</button>
-            <table class="admin-data-table">
-                <thead>
-                    <tr><th>Item Name</th><th>Category</th><th>Price</th><th>Stock Status</th></tr>
-                </thead>
-                <tbody id="adminProductsTableBody"></tbody>
-            </table>
-        </div>
-
-        <div id="panel-settings" class="admin-panel-card" style="display: none;">
-            <h2>Platform Settings & Staff Roster</h2>
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
-                <div>
-                    <h3 style="font-size: 16px; margin-bottom: 15px; color:#2563eb;">Add Staff Member</h3>
-                    <form id="addEmployeeForm" style="display: grid; gap: 12px; background: #f9f9f9; padding: 20px; border-radius: 8px;">
-                        <input type="text" id="empName" placeholder="Full Name" required style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-                        <input type="email" id="empEmail" placeholder="Email Address" required style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-                        <select id="empRole" style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-                            <option value="Salesperson">Sales Rep</option>
-                            <option value="Manager">Manager</option>
-                        </select>
-                        <input type="number" id="empCommRate" min="0" max="100" value="5" step="0.1" placeholder="Comm Rate %" required style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-                        <button type="submit" class="apply-btn">Save Staff</button>
-                    </form>
-                </div>
-                <div>
-                    <h3 style="font-size: 16px; margin-bottom: 15px; color:#2563eb;">Active Roster</h3>
-                    <table class="admin-data-table">
-                        <thead><tr><th>Name</th><th>Role</th><th>Rate</th></tr></thead>
-                        <tbody id="adminEmployeesTableBody"></tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div class="modal" id="adminLoginModal">
-    <div class="modal-content" style="max-width: 400px; padding: 30px;">
-        <button class="close-modal" onclick="closeModal('adminLoginModal')"><i class="fa fa-times"></i></button>
-        <h3 style="margin-bottom: 20px; text-align: center;">Admin Verification</h3>
-        <form id="adminLoginForm" style="display: grid; gap: 15px;">
-            <input type="email" id="adminEmail" placeholder="Email Address" required style="padding:12px; border:1px solid #ddd; border-radius:6px;">
-            <input type="password" id="adminPassword" placeholder="Password" required style="padding:12px; border:1px solid #ddd; border-radius:6px;">
-            <button type="submit" class="apply-btn" style="background:#2563eb;">Login</button>
-        </form>
-    </div>
-</div>
-
-<!-- Create / Edit Invoice Modal -->
-<div class="modal" id="invoiceModal">
-    <div class="modal-content" style="max-width: 500px; padding: 30px;">
-        <button class="close-modal" onclick="closeModal('invoiceModal')"><i class="fa fa-times"></i></button>
-        <h3 id="invoiceModalTitle" style="margin-bottom: 20px; text-align: center;">Create Invoice</h3>
-        <form id="invoiceForm" style="display: grid; gap: 12px;">
-            <input type="hidden" id="invId">
-            <input type="text" id="invCustomer" placeholder="Customer Name" required style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-            <input type="text" id="invProduct" placeholder="Product Description" required style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-            <select id="invSalesRep" style="padding:10px; border:1px solid #ddd; border-radius:6px;"></select>
-            <input type="number" id="invAmount" placeholder="Amount (KSh)" required style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-            <select id="invStatus" style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-                <option value="Paid">Paid</option>
-                <option value="Pending">Pending</option>
-            </select>
-            <button type="submit" class="apply-btn" style="background:#2563eb;">Save Invoice</button>
-        </form>
-    </div>
-</div>
-
-<div class="modal" id="itemModal">
-    <div class="modal-content">
-        <button class="close-modal" onclick="closeModal('itemModal')"><i class="fa fa-times"></i></button>
-        <div class="modal-gallery">
-            <div class="main-image"><img id="modalMainImage" src=""></div>
-            <div>
-                <h2 id="modalTitle"></h2>
-                <div class="stars" id="modalStars"></div>
-                <h3 id="modalPriceText" style="color: #2563eb; margin: 10px 0;"></h3>
-                <div class="item-info" id="modalItemInfo"></div>
+            <!-- Scrollable Sidebar Content -->
+            <div class="flex-1 overflow-y-auto px-4 py-4 space-y-6">
                 
-                <form style="display:grid; gap:8px; margin-top:15px;" onsubmit="event.preventDefault(); alert('Product Inquiry Sent!'); closeModal('itemModal');">
-                    <h4 style="font-size:14px;">Direct Product Inquiry</h4>
-                    <input type="text" placeholder="Your Name" required style="padding:8px; border:1px solid #ddd; border-radius:4px;">
-                    <input type="email" placeholder="Your Email" required style="padding:8px; border:1px solid #ddd; border-radius:4px;">
-                    <textarea rows="2" placeholder="Ask about specifications, bulk order, or warranty..." required style="padding:8px; border:1px solid #ddd; border-radius:4px;"></textarea>
-                    
-                    <label style="font-size:12px; font-weight:bold;">Rate Product:</label>
-                    <select id="userRating" style="padding:6px; border:1px solid #ddd; border-radius:4px;">
-                        <option value="5">5 - Excellent</option>
-                        <option value="4">4 - Very Good</option>
-                        <option value="3">3 - Average</option>
+                <!-- Sidebar Multi-Currency Switcher Box -->
+                <div class="sidebar-label bg-obsidian-950/90 border border-slate-800 rounded-2xl p-3">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 flex items-center gap-1">
+                            <i data-lucide="coins" class="w-3 h-3 text-emerald-400"></i>
+                            Active Currency
+                        </span>
+                        <button onclick="toggleRatePopover()" class="text-[10px] font-mono text-cobalt-400 hover:text-cobalt-300 underline">Edit Rate</button>
+                    </div>
+                    <select id="sidebar-currency-select" onchange="changeCurrency(this.value)" class="w-full bg-obsidian-800 border border-slate-700 text-white text-xs font-semibold rounded-xl px-3 py-2 focus:outline-none focus:border-cobalt-500 cursor-pointer">
+                        <option value="USD">USD ($) — US Dollar</option>
+                        <option value="KES">KES (KSh) — Kenyan Shilling</option>
+                        <option value="EUR">EUR (€) — Euro</option>
+                        <option value="GBP">GBP (£) — British Pound</option>
+                        <option value="AED">AED (AED) — UAE Dirham</option>
+                        <option value="ZAR">ZAR (R) — South African Rand</option>
                     </select>
-
-                    <button type="submit" class="apply-btn" style="margin-top:5px;">Submit Inquiry</button>
-                </form>
-            </div>
-        </div>
-
-        <div class="related-section">
-            <h3><i class="fa fa-microchip"></i> Related Tech Accessories & Devices</h3>
-            <div class="related-grid" id="relatedGrid"></div>
-        </div>
-    </div>
-</div>
-
-<div class="modal" id="cartModal">
-    <div class="modal-content" style="max-width: 600px; padding: 25px;">
-        <button class="close-modal" onclick="closeModal('cartModal')"><i class="fa fa-times"></i></button>
-        <h2><i class="fa fa-shopping-cart"></i> Shopping Cart & Checkout</h2>
-        
-        <div id="cartItemsList" style="margin:20px 0; max-height:200px; overflow-y:auto;"></div>
-        <div style="font-size:18px; font-weight:bold; text-align:right; margin-bottom:15px;">
-            Total: <span id="cartTotalPrice" style="color:#2563eb;">KSh 0</span>
-        </div>
-
-        <h3 style="font-size:15px; margin-bottom:8px;">Select Payment Method:</h3>
-        <div class="payment-methods">
-            <div class="payment-method-card active" id="payMpesa" onclick="selectPayment('mpesa')">
-                <i class="fa fa-mobile-alt fa-2x" style="color:#27ae60;"></i>
-                <div style="font-size:12px; margin-top:5px;">M-Pesa Express</div>
-            </div>
-            <div class="payment-method-card" id="payCard" onclick="selectPayment('card')">
-                <i class="fa fa-credit-card fa-2x" style="color:#2980b9;"></i>
-                <div style="font-size:12px; margin-top:5px;">Credit/Debit Card</div>
-            </div>
-            <div class="payment-method-card" id="payCod" onclick="selectPayment('cod')">
-                <i class="fa fa-money-bill-wave fa-2x" style="color:#f39c12;"></i>
-                <div style="font-size:12px; margin-top:5px;">Pay on Delivery</div>
-            </div>
-        </div>
-
-        <form onsubmit="processPayment(event)" style="display:grid; gap:10px;">
-            <div id="mpesaFields">
-                <input type="tel" id="mpesaPhone" placeholder="M-Pesa Phone Number (07XX XXX XXX)" style="width:100%; padding:10px; border:1px solid #ddd; border-radius:6px;">
-            </div>
-            <div id="cardFields" style="display:none; gap:8px;">
-                <input type="text" placeholder="Cardholder Name" style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-                <input type="text" placeholder="Card Number" style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-            </div>
-            <button type="submit" class="apply-btn" style="background:#27ae60; font-size:16px;">Place Tech Order</button>
-        </form>
-    </div>
-</div>
-
-<div class="modal" id="addProductModal">
-    <div class="modal-content" style="max-width: 500px; padding: 30px;">
-        <button class="close-modal" onclick="closeModal('addProductModal')"><i class="fa fa-times"></i></button>
-        <h3 style="margin-bottom: 20px; text-align: center;">Add Tech Product</h3>
-        <form id="addProductForm" style="display: grid; gap: 12px;">
-            <input type="text" id="addProdName" placeholder="Product Model/Title" required style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-            <select id="addProdCat" style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-                <option value="Laptops">Laptops</option>
-                <option value="Phones">Phones</option>
-                <option value="Printers">Printers</option>
-                <option value="Accessories">Accessories</option>
-            </select>
-            <input type="number" id="addProdPrice" placeholder="Price (KSh)" required style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-            <input type="text" id="addProdBrand" placeholder="Brand (e.g. HP, Apple)" style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-            <select id="addProdCond" style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-                <option value="Brand New">Brand New</option>
-                <option value="Refurbished">Refurbished</option>
-            </select>
-            <input type="url" id="addProdImage" placeholder="Image URL" style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-            <button type="submit" class="apply-btn" style="background:#2563eb;">Publish to Storefront</button>
-        </form>
-    </div>
-</div>
-<div class="floating-social-container">
-   
-    <!-- WhatsApp Floating Button -->
-    <a href="https://wa.me/254700000000?text=Hello%20Haven%20Fashion,%20I%20have%20an%20inquiry%20about%20a%20clothing%20item." 
-       target="_blank" 
-       rel="noopener noreferrer" 
-       class="floating-btn btn-whatsapp" 
-       title="Chat on WhatsApp">
-        <i class="fa-brands fa-whatsapp"></i>
-    </a>
-
-    <a href="https://instagram.com/yourhandle" 
-       target="_blank" 
-       rel="noopener noreferrer" 
-       class="floating-btn btn-instagram" 
-       title="Follow us on Instagram">
-        <i class="fa-brands fa-instagram"></i>
-    </a>
-
-    <a href="https://facebook.com/yourhandle" 
-       target="_blank" 
-       rel="noopener noreferrer" 
-       class="floating-btn btn-facebook" 
-       title="Follow us on Facebook">
-        <i class="fa-brands fa-facebook-f"></i>
-    </a>
-
-   
-    <a href="https://x.com/yourhandle" 
-       target="_blank" 
-       rel="noopener noreferrer" 
-       class="floating-btn btn-x" 
-       title="Follow us on X">
-        <i class="fa-brands fa-x-twitter"></i>
-    </a>
-</div>
-
-<footer>
-    <div class="footer-content">
-        <div class="footer-section">
-            <h4>About Haven Tech</h4>
-            <p>Your ultimate destination for high-performance laptops, latest smartphones, professional office printers, and original computer accessories.</p>
-        </div>
-        <div class="footer-section">
-            <h4>Quick Categories</h4>
-            <ul>
-                <li><a href="#" onclick="showPage('laptops')">Laptops & MacBooks</a></li>
-                <li><a href="#" onclick="showPage('phones')">Smartphones & Tablets</a></li>
-                <li><a href="#" onclick="showPage('printers')">Printers & Scanners</a></li>
-                <li><a href="#" onclick="showPage('accessories')">Headphones & Peripherals</a></li>
-            </ul>
-        </div>
-        <div class="footer-section">
-            <h4>Contact Info</h4>
-            <p><i class="fa fa-phone"></i> +254 (0) 700 000 000</p>
-            <p><i class="fa fa-envelope"></i> info@haventech.com</p>
-        </div>
-    </div>
-    <div class="footer-bottom">&copy; 2026 Haven Tech & Electronics. All Rights Reserved.</div>
-</footer>
-
-<script>
-const products = [
-    { id: 1, name: "Apple MacBook Pro 16\" M3 Max", category: "Laptops", brand: "Apple", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 420,000", rawPrice: 420000, inStock: true, images: ["https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=1000"] },
-    { id: 2, name: "Samsung Galaxy S24 Ultra 512GB", category: "Phones", brand: "Samsung", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 175,000", rawPrice: 175000, inStock: true, images: ["https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?q=80&w=1000"] },
-    { id: 3, name: "HP LaserJet Pro MFP Wireless Printer", category: "Printers", brand: "HP", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 48,500", rawPrice: 48500, inStock: true, images: ["https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?q=80&w=1000"] },
-    { id: 4, name: "Sony WH-1000XM5 Wireless Headphones", category: "Accessories", brand: "Sony", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 42,000", rawPrice: 42000, inStock: true, images: ["https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=1000"] },
-    { id: 5, name: "Dell XPS 15 Intel i9 32GB RAM", category: "Laptops", brand: "Dell", condition: "Refurbished", warranty: "6 Months", rating: 4, price: "KSh 185,000", rawPrice: 185000, inStock: true, images: ["https://images.unsplash.com/photo-1593642632823-8f785ba67e45?q=80&w=1000"] },
-    { id: 6, name: "Epson EcoTank L3250 Wi-Fi All-in-One", category: "Printers", brand: "Epson", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 32,000", rawPrice: 32000, inStock: false, images: ["https://images.unsplash.com/photo-1589330273594-fade1ee91647?q=80&w=1000"] },
-    { id: 7, name: "Apple iPhone 15 Pro Max 256GB", category: "Phones", brand: "Apple", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 165,000", rawPrice: 165000, inStock: true, images: ["https://images.unsplash.com/photo-1695048133142-1a20484d2569?q=80&w=1000"] },
-    { id: 8, name: "Lenovo ThinkPad X1 Carbon Gen 10", category: "Laptops", brand: "Lenovo", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 155,000", rawPrice: 155000, inStock: true, images: ["https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?q=80&w=1000"] },
-    { id: 9, name: "Google Pixel 8 Pro 128GB", category: "Phones", brand: "Google", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 115,000", rawPrice: 115000, inStock: true, images: ["https://images.unsplash.com/photo-1598327105666-5b89351aff97?q=80&w=1000"] },
-    { id: 10, name: "Canon Pixma G3410 MegaTank Printer", category: "Printers", brand: "Canon", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 29,500", rawPrice: 29500, inStock: true, images: ["https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?q=80&w=1000"] },
-    { id: 11, name: "JBL Charge 5 Portable Bluetooth Speaker", category: "Accessories", brand: "JBL", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 18,500", rawPrice: 18500, inStock: true, images: ["https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?q=80&w=1000"] },
-    { id: 12, name: "Asus ROG Strix G16 Gaming Laptop", category: "Laptops", brand: "Asus", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 235,000", rawPrice: 235000, inStock: true, images: ["https://images.unsplash.com/photo-1603302576837-37561b2e2302?q=80&w=1000"] },
-    { id: 13, name: "OnePlus 12 5G 512GB", category: "Phones", brand: "OnePlus", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 120,000", rawPrice: 120000, inStock: true, images: ["https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=1000"] },
-    { id: 14, name: "Logitech MX Master 3S Wireless Mouse", category: "Accessories", brand: "Logitech", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 14,000", rawPrice: 14000, inStock: true, images: ["https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?q=80&w=1000"] },
-    { id: 15, name: "Brother HL-L2320D Mono Laser Printer", category: "Printers", brand: "Brother", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 22,000", rawPrice: 22000, inStock: false, images: ["https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?q=80&w=1000"] },
-    { id: 16, name: "Microsoft Surface Laptop 5 13.5\"", category: "Laptops", brand: "Microsoft", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 145,000", rawPrice: 145000, inStock: true, images: ["https://images.unsplash.com/photo-1541807084-5c52b6b3adef?q=80&w=1000"] },
-    { id: 17, name: "Xiaomi Redmi Note 13 Pro+ 5G", category: "Phones", brand: "Xiaomi", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 52,000", rawPrice: 52000, inStock: true, images: ["https://images.unsplash.com/photo-1598327105666-5b89351aff97?q=80&w=1000"] },
-    { id: 18, name: "Apple iPad Pro 12.9\" M2", category: "Tablets", brand: "Apple", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 160,000", rawPrice: 160000, inStock: true, images: ["https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?q=80&w=1000"] },
-    { id: 19, name: "Samsung Galaxy Tab S9 Ultra", category: "Tablets", brand: "Samsung", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 170,000", rawPrice: 170000, inStock: true, images: ["https://images.unsplash.com/photo-1561154464-82e9adf32764?q=80&w=1000"] },
-    { id: 20, name: "Bose QuietComfort Ultra Headphones", category: "Accessories", brand: "Bose", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 45,000", rawPrice: 45000, inStock: true, images: ["https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=1000"] },
-    { id: 21, name: "Acer Aspire 5 Slim Laptop", category: "Laptops", brand: "Acer", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 68,000", rawPrice: 68000, inStock: true, images: ["https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?q=80&w=1000"] },
-    { id: 22, name: "HP Pavilion x360 Convertible Laptop", category: "Laptops", brand: "HP", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 85,000", rawPrice: 85000, inStock: true, images: ["https://images.unsplash.com/photo-1593642632823-8f785ba67e45?q=80&w=1000"] },
-    { id: 23, name: "Dell Inspiron 3520 Laptop", category: "Laptops", brand: "Dell", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 62,000", rawPrice: 62000, inStock: true, images: ["https://images.unsplash.com/photo-1541807084-5c52b6b3adef?q=80&w=1000"] },
-    { id: 24, name: "Apple MacBook Air 15\" M2", category: "Laptops", brand: "Apple", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 178,000", rawPrice: 178000, inStock: true, images: ["https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=1000"] },
-    { id: 25, name: "MSI Katana 15 Gaming Laptop", category: "Laptops", brand: "MSI", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 165,000", rawPrice: 165000, inStock: true, images: ["https://images.unsplash.com/photo-1603302576837-37561b2e2302?q=80&w=1000"] },
-    { id: 26, name: "Razer Blade 16 Gaming Laptop", category: "Laptops", brand: "Razer", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 340,000", rawPrice: 340000, inStock: false, images: ["https://images.unsplash.com/photo-1603302576837-37561b2e2302?q=80&w=1000"] },
-    { id: 27, name: "Huawei MateBook D 15", category: "Laptops", brand: "Huawei", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 75,000", rawPrice: 75000, inStock: true, images: ["https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?q=80&w=1000"] },
-    { id: 28, name: "Samsung Galaxy A55 5G", category: "Phones", brand: "Samsung", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 55,000", rawPrice: 55000, inStock: true, images: ["https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?q=80&w=1000"] },
-    { id: 29, name: "Apple iPhone 14 128GB", category: "Phones", brand: "Apple", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 110,000", rawPrice: 110000, inStock: true, images: ["https://images.unsplash.com/photo-1695048133142-1a20484d2569?q=80&w=1000"] },
-    { id: 30, name: "Google Pixel 7a 128GB", category: "Phones", brand: "Google", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 62,000", rawPrice: 62000, inStock: true, images: ["https://images.unsplash.com/photo-1598327105666-5b89351aff97?q=80&w=1000"] },
-    { id: 31, name: "Tecno Camon 30 Premier 5G", category: "Phones", brand: "Tecno", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 42,000", rawPrice: 42000, inStock: true, images: ["https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=1000"] },
-    { id: 32, name: "Infinix Zero 30 5G", category: "Phones", brand: "Infinix", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 38,000", rawPrice: 38000, inStock: true, images: ["https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=1000"] },
-    { id: 33, name: "Oppo Reno 11 Pro 5G", category: "Phones", brand: "Oppo", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 65,000", rawPrice: 65000, inStock: true, images: ["https://images.unsplash.com/photo-1598327105666-5b89351aff97?q=80&w=1000"] },
-    { id: 34, name: "Vivo V30 Pro 5G", category: "Phones", brand: "Vivo", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 60,000", rawPrice: 60000, inStock: true, images: ["https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=1000"] },
-    { id: 35, name: "Realme 12 Pro+ 5G", category: "Phones", brand: "Realme", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 48,000", rawPrice: 48000, inStock: true, images: ["https://images.unsplash.com/photo-1598327105666-5b89351aff97?q=80&w=1000"] },
-    { id: 36, name: "HP Color LaserJet Pro Printer", category: "Printers", brand: "HP", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 78,000", rawPrice: 78000, inStock: true, images: ["https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?q=80&w=1000"] },
-    { id: 37, name: "Canon imageRUNNER Copier Printer", category: "Printers", brand: "Canon", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 135,000", rawPrice: 135000, inStock: false, images: ["https://images.unsplash.com/photo-1589330273594-fade1ee91647?q=80&w=1000"] },
-    { id: 38, name: "Epson WorkForce Pro Wireless Printer", category: "Printers", brand: "Epson", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 45,000", rawPrice: 45000, inStock: true, images: ["https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?q=80&w=1000"] },
-    { id: 39, name: "Apple AirPods Pro (2nd Generation)", category: "Accessories", brand: "Apple", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 32,500", rawPrice: 32500, inStock: true, images: ["https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=1000"] },
-    { id: 40, name: "Samsung Galaxy Watch 6 Classic", category: "Accessories", brand: "Samsung", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 42,000", rawPrice: 42000, inStock: true, images: ["https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=1000"] },
-    { id: 41, name: "Apple Watch Series 9 GPS 45mm", category: "Accessories", brand: "Apple", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 62,000", rawPrice: 62000, inStock: true, images: ["https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=1000"] },
-    { id: 42, name: "Anker PowerCore 24000mAh Power Bank", category: "Accessories", brand: "Anker", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 11,500", rawPrice: 11500, inStock: true, images: ["https://images.unsplash.com/photo-1609592424104-97d4b41d2745?q=80&w=1000"] },
-    { id: 43, name: "SanDisk 1TB Extreme Portable SSD", category: "Accessories", brand: "SanDisk", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 16,500", rawPrice: 16500, inStock: true, images: ["https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?q=80&w=1000"] },
-    { id: 44, name: "Seagate 2TB Expansion External HDD", category: "Accessories", brand: "Seagate", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 9,500", rawPrice: 9500, inStock: true, images: ["https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?q=80&w=1000"] },
-    { id: 45, name: "Logitech K380 Multi-Device Bluetooth Keyboard", category: "Accessories", brand: "Logitech", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 5,500", rawPrice: 5500, inStock: true, images: ["https://images.unsplash.com/photo-1587829741301-dc798b83add3?q=80&w=1000"] },
-    { id: 46, name: "Razer BlackWidow V4 Mechanical Keyboard", category: "Accessories", brand: "Razer", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 21,000", rawPrice: 21000, inStock: true, images: ["https://images.unsplash.com/photo-1587829741301-dc798b83add3?q=80&w=1000"] },
-    { id: 47, name: "HyperX Cloud III Gaming Headset", category: "Accessories", brand: "HyperX", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 13,500", rawPrice: 13500, inStock: true, images: ["https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=1000"] },
-    { id: 48, name: "JBL Flip 6 Waterproof Bluetooth Speaker", category: "Accessories", brand: "JBL", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 15,000", rawPrice: 15000, inStock: true, images: ["https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?q=80&w=1000"] },
-    { id: 49, name: "Amazon Echo Dot (5th Gen) Smart Speaker", category: "Smart Home", brand: "Amazon", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 8,500", rawPrice: 8500, inStock: true, images: ["https://images.unsplash.com/photo-1543512214-318c7553f230?q=80&w=1000"] },
-    { id: 50, name: "Google Nest Hub (2nd Gen)", category: "Smart Home", brand: "Google", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 15,500", rawPrice: 15500, inStock: true, images: ["https://images.unsplash.com/photo-1543512214-318c7553f230?q=80&w=1000"] },
-    { id: 51, name: "Apple iPad 10.9\" (10th Generation)", category: "Tablets", brand: "Apple", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 72,000", rawPrice: 72000, inStock: true, images: ["https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?q=80&w=1000"] },
-    { id: 52, name: "Samsung Galaxy Tab A9+", category: "Tablets", brand: "Samsung", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 35,000", rawPrice: 35000, inStock: true, images: ["https://images.unsplash.com/photo-1561154464-82e9adf32764?q=80&w=1000"] },
-    { id: 53, name: "Lenovo Tab P12 Pro", category: "Tablets", brand: "Lenovo", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 82,000", rawPrice: 82000, inStock: true, images: ["https://images.unsplash.com/photo-1561154464-82e9adf32764?q=80&w=1000"] },
-    { id: 54, name: "Microsoft Surface Pro 9", category: "Tablets", brand: "Microsoft", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 140,000", rawPrice: 140000, inStock: true, images: ["https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?q=80&w=1000"] },
-    { id: 55, name: "Xiaomi Pad 6 256GB", category: "Tablets", brand: "Xiaomi", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 46,000", rawPrice: 46000, inStock: true, images: ["https://images.unsplash.com/photo-1561154464-82e9adf32764?q=80&w=1000"] },
-    { id: 56, name: "Huawei MatePad 11.5", category: "Tablets", brand: "Huawei", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 42,000", rawPrice: 42000, inStock: true, images: ["https://images.unsplash.com/photo-1561154464-82e9adf32764?q=80&w=1000"] },
-    { id: 57, name: "Dell UltraSharp 27\" 4K USB-C Monitor", category: "Monitors", brand: "Dell", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 78,000", rawPrice: 78000, inStock: true, images: ["https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?q=80&w=1000"] },
-    { id: 58, name: "LG 27\" UltraGear QHD Gaming Monitor", category: "Monitors", brand: "LG", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 49,000", rawPrice: 49000, inStock: true, images: ["https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?q=80&w=1000"] },
-    { id: 59, name: "Samsung 32\" Odyssey G7 Curved Monitor", category: "Monitors", brand: "Samsung", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 95,000", rawPrice: 95000, inStock: true, images: ["https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?q=80&w=1000"] },
-    { id: 60, name: "HP 24\" Full HD IPS Monitor", category: "Monitors", brand: "HP", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 24,000", rawPrice: 24000, inStock: true, images: ["https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?q=80&w=1000"] },
-    { id: 61, name: "Acer 27\" Nitro Gaming Monitor", category: "Monitors", brand: "Acer", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 36,000", rawPrice: 36000, inStock: true, images: ["https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?q=80&w=1000"] },
-    { id: 62, name: "Asus ProArt 27\" Creator Monitor", category: "Monitors", brand: "Asus", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 88,000", rawPrice: 88000, inStock: true, images: ["https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?q=80&w=1000"] },
-    { id: 63, name: "Sony Alpha a7 IV Mirrorless Camera", category: "Cameras", brand: "Sony", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 260,000", rawPrice: 260000, inStock: true, images: ["https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=1000"] },
-    { id: 64, name: "Canon EOS R6 Mark II Camera", category: "Cameras", brand: "Canon", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 285,000", rawPrice: 285000, inStock: true, images: ["https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=1000"] },
-    { id: 65, name: "Fujifilm X-T5 Mirrorless Camera", category: "Cameras", brand: "Fujifilm", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 210,000", rawPrice: 210000, inStock: true, images: ["https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=1000"] },
-    { id: 66, name: "GoPro Hero 12 Black Action Camera", category: "Cameras", brand: "GoPro", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 58,000", rawPrice: 58000, inStock: true, images: ["https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?q=80&w=1000"] },
-    { id: 67, name: "DJI Mini 4 Pro Drone with RC-N2", category: "Drones", brand: "DJI", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 125,000", rawPrice: 125000, inStock: true, images: ["https://images.unsplash.com/photo-1527977966376-1c8408f9f108?q=80&w=1000"] },
-    { id: 68, name: "DJI Air 3 Fly More Combo", category: "Drones", brand: "DJI", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 195,000", rawPrice: 195000, inStock: true, images: ["https://images.unsplash.com/photo-1527977966376-1c8408f9f108?q=80&w=1000"] },
-    { id: 69, name: "Sony PlayStation 5 Console (Slim)", category: "Gaming", brand: "Sony", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 72,000", rawPrice: 72000, inStock: true, images: ["https://images.unsplash.com/photo-1606813907291-d86efa9b94db?q=80&w=1000"] },
-    { id: 70, name: "Microsoft Xbox Series X 1TB Console", category: "Gaming", brand: "Microsoft", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 70,000", rawPrice: 70000, inStock: true, images: ["https://images.unsplash.com/photo-1621259182978-fbf93132d53d?q=80&w=1000"] },
-    { id: 71, name: "Nintendo Switch OLED Model", category: "Gaming", brand: "Nintendo", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 45,000", rawPrice: 45000, inStock: true, images: ["https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?q=80&w=1000"] },
-    { id: 72, name: "Sony DualSense Wireless Controller PS5", category: "Gaming", brand: "Sony", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 9,500", rawPrice: 9500, inStock: true, images: ["https://images.unsplash.com/photo-1606813907291-d86efa9b94db?q=80&w=1000"] },
-    { id: 73, name: "Meta Quest 3 128GB VR Headset", category: "Gaming", brand: "Meta", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 85,000", rawPrice: 85000, inStock: true, images: ["https://images.unsplash.com/photo-1593508512255-86ab42a8e620?q=80&w=1000"] },
-    { id: 74, name: "Samsung 55\" Q80C QLED 4K Smart TV", category: "TVs", brand: "Samsung", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 115,000", rawPrice: 115000, inStock: true, images: ["https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?q=80&w=1000"] },
-    { id: 75, name: "LG 65\" C3 OLED 4K Smart TV", category: "TVs", brand: "LG", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 210,000", rawPrice: 210000, inStock: true, images: ["https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?q=80&w=1000"] },
-    { id: 76, name: "Sony 55\" Bravia XR X90L 4K TV", category: "TVs", brand: "Sony", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 140,000", rawPrice: 140000, inStock: true, images: ["https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?q=80&w=1000"] },
-    { id: 77, name: "TCL 50\" Class 4-Series 4K UHD LED TV", category: "TVs", brand: "TCL", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 42,000", rawPrice: 42000, inStock: true, images: ["https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?q=80&w=1000"] },
-    { id: 78, name: "Hisense 55\" U8K Mini-LED ULED TV", category: "TVs", brand: "Hisense", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 88,000", rawPrice: 88000, inStock: true, images: ["https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?q=80&w=1000"] },
-    { id: 79, name: "Sonos Arc Soundbar for TV", category: "Audio", brand: "Sonos", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 135,000", rawPrice: 135000, inStock: true, images: ["https://images.unsplash.com/photo-1545454675-3531b543be5d?q=80&w=1000"] },
-    { id: 80, name: "JBL Bar 5.0 Multibeam Soundbar", category: "Audio", brand: "JBL", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 52,000", rawPrice: 52000, inStock: true, images: ["https://images.unsplash.com/photo-1545454675-3531b543be5d?q=80&w=1000"] },
-    { id: 81, name: "Marshall Stanmore III Bluetooth Speaker", category: "Audio", brand: "Marshall", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 58,000", rawPrice: 58000, inStock: true, images: ["https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?q=80&w=1000"] },
-    { id: 82, name: "Ultimate Ears Boom 3 Portable Speaker", category: "Audio", brand: "Ultimate Ears", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 18,000", rawPrice: 18000, inStock: true, images: ["https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?q=80&w=1000"] },
-    { id: 83, name: "Sennheiser Momentum 4 Wireless", category: "Audio", brand: "Sennheiser", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 44,000", rawPrice: 44000, inStock: true, images: ["https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=1000"] },
-    { id: 84, name: "Beats Studio Pro Wireless Headphones", category: "Audio", brand: "Beats", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 38,000", rawPrice: 38000, inStock: true, images: ["https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=1000"] },
-    { id: 85, name: "Anker Soundcore Space Q45", category: "Audio", brand: "Anker", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 16,500", rawPrice: 16500, inStock: true, images: ["https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=1000"] },
-    { id: 86, name: "Apple AirPods (3rd Generation)", category: "Audio", brand: "Apple", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 26,000", rawPrice: 26000, inStock: true, images: ["https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=1000"] },
-    { id: 87, name: "Samsung Galaxy Buds2 Pro", category: "Audio", brand: "Samsung", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 22,000", rawPrice: 22000, inStock: true, images: ["https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=1000"] },
-    { id: 88, name: "Google Pixel Buds Pro", category: "Audio", brand: "Google", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 24,000", rawPrice: 24000, inStock: true, images: ["https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=1000"] },
-    { id: 89, name: "TP-Link Archer AX73 Wi-Fi 6 Router", category: "Networking", brand: "TP-Link", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 16,500", rawPrice: 16500, inStock: true, images: ["https://images.unsplash.com/photo-1544197150-b99a580bb7a8?q=80&w=1000"] },
-    { id: 90, name: "Google Nest Wifi Pro 3-Pack", category: "Networking", brand: "Google", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 55,000", rawPrice: 55000, inStock: true, images: ["https://images.unsplash.com/photo-1544197150-b99a580bb7a8?q=80&w=1000"] },
-    { id: 91, name: "Netgear Nighthawk RAXE500 Router", category: "Networking", brand: "Netgear", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 75,000", rawPrice: 75000, inStock: false, images: ["https://images.unsplash.com/photo-1544197150-b99a580bb7a8?q=80&w=1000"] },
-    { id: 92, name: "Ubiquiti UniFi Dream Router", category: "Networking", brand: "Ubiquiti", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 42,000", rawPrice: 42000, inStock: true, images: ["https://images.unsplash.com/photo-1544197150-b99a580bb7a8?q=80&w=1000"] },
-    { id: 93, name: "D-Link DWR-932 4G LTE Mobile Router", category: "Networking", brand: "D-Link", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 6,500", rawPrice: 6500, inStock: true, images: ["https://images.unsplash.com/photo-1544197150-b99a580bb7a8?q=80&w=1000"] },
-    { id: 94, name: "Huawei 4G CPE 3 Wireless Router", category: "Networking", brand: "Huawei", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 12,000", rawPrice: 12000, inStock: true, images: ["https://images.unsplash.com/photo-1544197150-b99a580bb7a8?q=80&w=1000"] },
-    { id: 95, name: "Synology DiskStation DS220+ NAS", category: "Storage", brand: "Synology", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 52,000", rawPrice: 52000, inStock: true, images: ["https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?q=80&w=1000"] },
-    { id: 96, name: "WD My Book 8TB Desktop External HDD", category: "Storage", brand: "Western Digital", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 28,000", rawPrice: 28000, inStock: true, images: ["https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?q=80&w=1000"] },
-    { id: 97, name: "Samsung 990 PRO 2TB NVMe M.2 SSD", category: "Storage", brand: "Samsung", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 32,000", rawPrice: 32000, inStock: true, images: ["https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?q=80&w=1000"] },
-    { id: 98, name: "Crucial X9 Pro 1TB Portable SSD", category: "Storage", brand: "Crucial", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 14,500", rawPrice: 14500, inStock: true, images: ["https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?q=80&w=1000"] },
-    { id: 99, name: "Kingston DataTraveler Max 1TB USB Flash Drive", category: "Storage", brand: "Kingston", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 13,000", rawPrice: 13000, inStock: true, images: ["https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?q=80&w=1000"] },
-    { id: 100, name: "Anker 737 Power Bank (PowerCore 24K)", category: "Accessories", brand: "Anker", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 19,500", rawPrice: 19500, inStock: true, images: ["https://images.unsplash.com/photo-1609592424104-97d4b41d2745?q=80&w=1000"] },
-    { id: 101, name: "Apple Mac Studio M2 Ultra", category: "Desktops", brand: "Apple", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 520,000", rawPrice: 520000, inStock: true, images: ["https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=1000"] },
-    { id: 102, name: "HP EliteDesk 800 G9 Mini Desktop", category: "Desktops", brand: "HP", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 115,000", rawPrice: 115000, inStock: true, images: ["https://images.unsplash.com/photo-1593642632823-8f785ba67e45?q=80&w=1000"] },
-    { id: 103, name: "Dell OptiPlex 7010 Micro Form Factor", category: "Desktops", brand: "Dell", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 95,000", rawPrice: 95000, inStock: true, images: ["https://images.unsplash.com/photo-1593642632823-8f785ba67e45?q=80&w=1000"] },
-    { id: 104, name: "Lenovo ThinkCentre M75q Gen 2", category: "Desktops", brand: "Lenovo", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 78,000", rawPrice: 78000, inStock: true, images: ["https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?q=80&w=1000"] },
-    { id: 105, name: "CyberPowerPC Gamer Supreme Liquid Cooled PC", category: "Desktops", brand: "CyberPowerPC", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 240,000", rawPrice: 240000, inStock: true, images: ["https://images.unsplash.com/photo-1587829741301-dc798b83add3?q=80&w=1000"] },
-    { id: 106, name: "Apple iMac 24\" M3 Chip", category: "Desktops", brand: "Apple", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 195,000", rawPrice: 195000, inStock: true, images: ["https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=1000"] },
-    { id: 107, name: "Samsung Galaxy Z Fold 5 512GB", category: "Phones", brand: "Samsung", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 210,000", rawPrice: 210000, inStock: true, images: ["https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?q=80&w=1000"] },
-    { id: 108, name: "Samsung Galaxy Z Flip 5 256GB", category: "Phones", brand: "Samsung", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 125,000", rawPrice: 125000, inStock: true, images: ["https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?q=80&w=1000"] },
-    { id: 109, name: "Apple iPhone 13 128GB", category: "Phones", brand: "Apple", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 88,000", rawPrice: 88000, inStock: true, images: ["https://images.unsplash.com/photo-1695048133142-1a20484d2569?q=80&w=1000"] },
-    { id: 110, name: "Nothing Phone (2) 256GB", category: "Phones", brand: "Nothing", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 78,000", rawPrice: 78000, inStock: true, images: ["https://images.unsplash.com/photo-1598327105666-5b89351aff97?q=80&w=1000"] },
-    { id: 111, name: "Asus ROG Phone 8 Pro", category: "Phones", brand: "Asus", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 170,000", rawPrice: 170000, inStock: true, images: ["https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=1000"] },
-    { id: 112, name: "Sony Xperia 1 V 5G", category: "Phones", brand: "Sony", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 150,000", rawPrice: 150000, inStock: false, images: ["https://images.unsplash.com/photo-1598327105666-5b89351aff97?q=80&w=1000"] },
-    { id: 113, name: "HP Envy 16 Creator Laptop", category: "Laptops", brand: "HP", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 190,000", rawPrice: 190000, inStock: true, images: ["https://images.unsplash.com/photo-1593642632823-8f785ba67e45?q=80&w=1000"] },
-    { id: 114, name: "Dell Latitude 5540 Business Laptop", category: "Laptops", brand: "Dell", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 135,000", rawPrice: 135000, inStock: true, images: ["https://images.unsplash.com/photo-1541807084-5c52b6b3adef?q=80&w=1000"] },
-    { id: 115, name: "Lenovo Legion Pro 7i Gaming Laptop", category: "Laptops", brand: "Lenovo", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 280,000", rawPrice: 280000, inStock: true, images: ["https://images.unsplash.com/photo-1603302576837-37561b2e2302?q=80&w=1000"] },
-    { id: 116, name: "Acer Predator Helios 16", category: "Laptops", brand: "Acer", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 220,000", rawPrice: 220000, inStock: true, images: ["https://images.unsplash.com/photo-1603302576837-37561b2e2302?q=80&w=1000"] },
-    { id: 117, name: "Asus Zenbook 14 OLED", category: "Laptops", brand: "Asus", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 125,000", rawPrice: 125000, inStock: true, images: ["https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?q=80&w=1000"] },
-    { id: 118, name: "Microsoft Surface Laptop Studio 2", category: "Laptops", brand: "Microsoft", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 290,000", rawPrice: 290000, inStock: true, images: ["https://images.unsplash.com/photo-1541807084-5c52b6b3adef?q=80&w=1000"] },
-    { id: 119, name: "Apple Magic Keyboard with Touch ID", category: "Accessories", brand: "Apple", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 22,000", rawPrice: 22000, inStock: true, images: ["https://images.unsplash.com/photo-1587829741301-dc798b83add3?q=80&w=1000"] },
-    { id: 120, name: "Apple Magic Trackpad", category: "Accessories", brand: "Apple", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 18,000", rawPrice: 18000, inStock: true, images: ["https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?q=80&w=1000"] },
-    { id: 121, name: "Logitech MX Mechanical Wireless Keyboard", category: "Accessories", brand: "Logitech", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 24,000", rawPrice: 24000, inStock: true, images: ["https://images.unsplash.com/photo-1587829741301-dc798b83add3?q=80&w=1000"] },
-    { id: 122, name: "Elgato Stream Deck MK.2", category: "Accessories", brand: "Elgato", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 23,000", rawPrice: 23000, inStock: true, images: ["https://images.unsplash.com/photo-1587829741301-dc798b83add3?q=80&w=1000"] },
-    { id: 123, name: "Blue Yeti USB Microphone for Streaming", category: "Accessories", brand: "Logitech", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 19,500", rawPrice: 19500, inStock: true, images: ["https://images.unsplash.com/photo-1590602847861-f357a9332bbc?q=80&w=1000"] },
-    { id: 124, name: "Shure MV7 USB Podcast Microphone", category: "Accessories", brand: "Shure", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 38,000", rawPrice: 38000, inStock: true, images: ["https://images.unsplash.com/photo-1590602847861-f357a9332bbc?q=80&w=1000"] },
-    { id: 125, name: "Rode Wireless PRO Dual Microphone System", category: "Accessories", brand: "Rode", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 48,000", rawPrice: 48000, inStock: true, images: ["https://images.unsplash.com/photo-1590602847861-f357a9332bbc?q=80&w=1000"] },
-    { id: 126, name: "Logitech Brio 4K Webcam", category: "Accessories", brand: "Logitech", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 26,000", rawPrice: 26000, inStock: true, images: ["https://images.unsplash.com/photo-1587829741301-dc798b83add3?q=80&w=1000"] },
-    { id: 127, name: "Insta360 Link 4K AI Webcam", category: "Accessories", brand: "Insta360", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 45,000", rawPrice: 45000, inStock: true, images: ["https://images.unsplash.com/photo-1587829741301-dc798b83add3?q=80&w=1000"] },
-    { id: 128, name: "Epson EcoTank L8050 Photo Printer", category: "Printers", brand: "Epson", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 68,000", rawPrice: 68000, inStock: true, images: ["https://images.unsplash.com/photo-1589330273594-fade1ee91647?q=80&w=1000"] },
-    { id: 129, name: "HP LaserJet Enterprise Printer", category: "Printers", brand: "HP", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 95,000", rawPrice: 95000, inStock: true, images: ["https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?q=80&w=1000"] },
-    { id: 130, name: "Brother MFC-L3770CDW Color Laser Printer", category: "Printers", brand: "Brother", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 72,000", rawPrice: 72000, inStock: true, images: ["https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?q=80&w=1000"] },
-    { id: 131, name: "Canon SELPHY CP1500 Compact Photo Printer", category: "Printers", brand: "Canon", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 18,500", rawPrice: 18500, inStock: true, images: ["https://images.unsplash.com/photo-1589330273594-fade1ee91647?q=80&w=1000"] },
-    { id: 132, name: "Fujifilm Instax Mini Evo Instant Camera", category: "Cameras", brand: "Fujifilm", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 28,000", rawPrice: 28000, inStock: true, images: ["https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?q=80&w=1000"] },
-    { id: 133, name: "Sony ZV-1 II Digital Camera for Creators", category: "Cameras", brand: "Sony", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 110,000", rawPrice: 110000, inStock: true, images: ["https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=1000"] },
-    { id: 134, name: "DJI Osmo Pocket 3 Creator Combo", category: "Cameras", brand: "DJI", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 105,000", rawPrice: 105000, inStock: true, images: ["https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?q=80&w=1000"] },
-    { id: 135, name: "DJI Osmo Action 4 Standard Combo", category: "Cameras", brand: "DJI", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 52,000", rawPrice: 52000, inStock: true, images: ["https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?q=80&w=1000"] },
-    { id: 136, name: "Garmin Fenix 7 Pro Sapphire Solar", category: "Accessories", brand: "Garmin", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 130,000", rawPrice: 130000, inStock: true, images: ["https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=1000"] },
-    { id: 137, name: "Apple Watch Ultra 2 GPS + Cellular", category: "Accessories", brand: "Apple", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 120,000", rawPrice: 120000, inStock: true, images: ["https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=1000"] },
-    { id: 138, name: "Fitbit Charge 6 Advanced Fitness Tracker", category: "Accessories", brand: "Fitbit", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 22,000", rawPrice: 22000, inStock: true, images: ["https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=1000"] },
-    { id: 139, name: "Amazfit GTR 4 Smartwatch", category: "Accessories", brand: "Amazfit", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 24,000", rawPrice: 24000, inStock: true, images: ["https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=1000"] },
-    { id: 140, name: "Xiaomi Smart Band 8", category: "Accessories", brand: "Xiaomi", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 6,500", rawPrice: 6500, inStock: true, images: ["https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=1000"] },
-    { id: 141, name: "Kindle Paperwhite (16 GB) - 6.8\"", category: "Tablets", brand: "Amazon", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 24,500", rawPrice: 24500, inStock: true, images: ["https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?q=80&w=1000"] },
-    { id: 142, name: "Amazon Kindle Scribe 10.2\"", category: "Tablets", brand: "Amazon", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 52,000", rawPrice: 52000, inStock: true, images: ["https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?q=80&w=1000"] },
-    { id: 143, name: "Kobo Clara 2E E-Reader", category: "Tablets", brand: "Kobo", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 21,000", rawPrice: 21000, inStock: true, images: ["https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?q=80&w=1000"] },
-    { id: 144, name: "Anker MagGo Wireless Charging Station", category: "Accessories", brand: "Anker", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 12,500", rawPrice: 12500, inStock: true, images: ["https://images.unsplash.com/photo-1609592424104-97d4b41d2745?q=80&w=1000"] },
-    { id: 145, name: "Belkin 3-in-1 MagSafe Charging Stand", category: "Accessories", brand: "Belkin", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 18,500", rawPrice: 18500, inStock: true, images: ["https://images.unsplash.com/photo-1609592424104-97d4b41d2745?q=80&w=1000"] },
-    { id: 146, name: "Ugreen 100W GaN Fast Charger", category: "Accessories", brand: "Ugreen", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 9,800", rawPrice: 9800, inStock: true, images: ["https://images.unsplash.com/photo-1609592424104-97d4b41d2745?q=80&w=1000"] },
-    { id: 147, name: "Anker Nano II 65W Wall Charger", category: "Accessories", brand: "Anker", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 6,500", rawPrice: 6500, inStock: true, images: ["https://images.unsplash.com/photo-1609592424104-97d4b41d2745?q=80&w=1000"] },
-    { id: 148, name: "Philips Hue White and Color Ambiance Starter Kit", category: "Smart Home", brand: "Philips", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 25,000", rawPrice: 25000, inStock: true, images: ["https://images.unsplash.com/photo-1543512214-318c7553f230?q=80&w=1000"] },
-    { id: 149, name: "Google Nest Cam (Battery) Outdoor/Indoor", category: "Smart Home", brand: "Google", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 28,000", rawPrice: 28000, inStock: true, images: ["https://images.unsplash.com/photo-1543512214-318c7553f230?q=80&w=1000"] },
-    { id: 150, name: "Ring Video Doorbell Pro 2", category: "Smart Home", brand: "Ring", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 32,000", rawPrice: 32000, inStock: true, images: ["https://images.unsplash.com/photo-1543512214-318c7553f230?q=80&w=1000"] },
-    { id: 151, name: "Amazon Echo Show 8 (3rd Gen)", category: "Smart Home", brand: "Amazon", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 22,000", rawPrice: 22000, inStock: true, images: ["https://images.unsplash.com/photo-1543512214-318c7553f230?q=80&w=1000"] },
-    { id: 152, name: "Aqara Smart Door Lock A100", category: "Smart Home", brand: "Aqara", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 45,000", rawPrice: 45000, inStock: true, images: ["https://images.unsplash.com/photo-1543512214-318c7553f230?q=80&w=1000"] },
-    { id: 153, name: "Dyson Purifier Cool Gen1 Air Purifier", category: "Smart Home", brand: "Dyson", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 85,000", rawPrice: 85000, inStock: true, images: ["https://images.unsplash.com/photo-1543512214-318c7553f230?q=80&w=1000"] },
-    { id: 154, name: "Dyson V15 Detect Cordless Vacuum", category: "Smart Home", brand: "Dyson", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 110,000", rawPrice: 110000, inStock: true, images: ["https://images.unsplash.com/photo-1543512214-318c7553f230?q=80&w=1000"] },
-    { id: 155, name: "Roomba j7+ Self-Emptying Robot Vacuum", category: "Smart Home", brand: "iRobot", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 115,000", rawPrice: 115000, inStock: true, images: ["https://images.unsplash.com/photo-1543512214-318c7553f230?q=80&w=1000"] },
-    { id: 156, name: "Nespresso VertuoPlus Coffee and Espresso Maker", category: "Appliances", brand: "Nespresso", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 32,000", rawPrice: 32000, inStock: true, images: ["https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?q=80&w=1000"] },
-    { id: 157, name: "Breville Barista Express Espresso Machine", category: "Appliances", brand: "Breville", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 110,000", rawPrice: 110000, inStock: true, images: ["https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?q=80&w=1000"] },
-    { id: 158, name: "Ninja AF101 Air Fryer 4-Qt", category: "Appliances", brand: "Ninja", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 21,000", rawPrice: 21000, inStock: true, images: ["https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?q=80&w=1000"] },
-    { id: 159, name: "Instant Pot Duo 7-in-1 Electric Pressure Cooker", category: "Appliances", brand: "Instant Pot", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 19,000", rawPrice: 19000, inStock: true, images: ["https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?q=80&w=1000"] },
-    { id: 160, name: "Vitamix E310 Explorian Blender", category: "Appliances", brand: "Vitamix", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 68,000", rawPrice: 68000, inStock: true, images: ["https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?q=80&w=1000"] },
-    { id: 161, name: "LG 24Cu.Ft. Smart InstaView Refrigerator", category: "Appliances", brand: "LG", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 280,000", rawPrice: 280000, inStock: false, images: ["https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?q=80&w=1000"] },
-    { id: 162, name: "Samsung 7.5Cu.Ft. Front Load Washer", category: "Appliances", brand: "Samsung", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 135,000", rawPrice: 135000, inStock: true, images: ["https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?q=80&w=1000"] },
-    { id: 163, name: "Anker Soundcore Motion Boom Plus Speaker", category: "Audio", brand: "Anker", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 19,000", rawPrice: 19000, inStock: true, images: ["https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?q=80&w=1000"] },
-    { id: 164, name: "Sony SRS-XG300 Portable Wireless Speaker", category: "Audio", brand: "Sony", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 32,000", rawPrice: 32000, inStock: true, images: ["https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?q=80&w=1000"] },
-    { id: 165, name: "Marshall Acton III Bluetooth Home Speaker", category: "Audio", brand: "Marshall", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 42,000", rawPrice: 42000, inStock: true, images: ["https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?q=80&w=1000"] },
-    { id: 166, name: "Sonos Roam 2 Portable Smart Speaker", category: "Audio", brand: "Sonos", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 29,000", rawPrice: 29000, inStock: true, images: ["https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?q=80&w=1000"] },
-    { id: 167, name: "JBL PartyBox 110 Portable Party Speaker", category: "Audio", brand: "JBL", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 52,000", rawPrice: 52000, inStock: true, images: ["https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?q=80&w=1000"] },
-    { id: 168, name: "JBL PartyBox 310 Bluetooth Party Speaker", category: "Audio", brand: "JBL", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 78,000", rawPrice: 78000, inStock: true, images: ["https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?q=80&w=1000"] },
-    { id: 169, name: "Apple HomePod (2nd Generation)", category: "Smart Home", brand: "Apple", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 46,000", rawPrice: 46000, inStock: true, images: ["https://images.unsplash.com/photo-1543512214-318c7553f230?q=80&w=1000"] },
-    { id: 170, name: "Apple HomePod mini", category: "Smart Home", brand: "Apple", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 16,500", rawPrice: 16500, inStock: true, images: ["https://images.unsplash.com/photo-1543512214-318c7553f230?q=80&w=1000"] },
-    { id: 171, name: "Google Nest Audio Smart Speaker", category: "Smart Home", brand: "Google", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 15,000", rawPrice: 15000, inStock: true, images: ["https://images.unsplash.com/photo-1543512214-318c7553f230?q=80&w=1000"] },
-    { id: 172, name: "Roku Streaming Stick 4K", category: "Accessories", brand: "Roku", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 9,500", rawPrice: 9500, inStock: true, images: ["https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?q=80&w=1000"] },
-    { id: 173, name: "Amazon Fire TV Stick 4K Max", category: "Accessories", brand: "Amazon", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 10,500", rawPrice: 10500, inStock: true, images: ["https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?q=80&w=1000"] },
-    { id: 174, name: "Apple TV 4K (3rd Gen) 128GB", category: "Accessories", brand: "Apple", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 32,000", rawPrice: 32000, inStock: true, images: ["https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?q=80&w=1000"] },
-    { id: 175, name: "Chromecast with Google TV (4K)", category: "Accessories", brand: "Google", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 11,000", rawPrice: 11000, inStock: true, images: ["https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?q=80&w=1000"] },
-    { id: 176, name: "Anker Nebula Capsule 3 Laser Projector", category: "TVs", brand: "Anker", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 125,000", rawPrice: 125000, inStock: true, images: ["https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?q=80&w=1000"] },
-    { id: 177, name: "XGIMI Horizon Pro 4K Projector", category: "TVs", brand: "XGIMI", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 210,000", rawPrice: 210000, inStock: true, images: ["https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?q=80&w=1000"] },
-    { id: 178, name: "Epson Home Cinema 2350 4kW Projector", category: "TVs", brand: "Epson", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 180,000", rawPrice: 180000, inStock: true, images: ["https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?q=80&w=1000"] },
-    { id: 179, name: "Samsung Galaxy A35 5G", category: "Phones", brand: "Samsung", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 44,000", rawPrice: 44000, inStock: true, images: ["https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?q=80&w=1000"] },
-    { id: 180, name: "Samsung Galaxy A15 LTE", category: "Phones", brand: "Samsung", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 24,000", rawPrice: 24000, inStock: true, images: ["https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?q=80&w=1000"] },
-    { id: 181, name: "Xiaomi Redmi 13C", category: "Phones", brand: "Xiaomi", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 18,500", rawPrice: 18500, inStock: true, images: ["https://images.unsplash.com/photo-1598327105666-5b89351aff97?q=80&w=1000"] },
-    { id: 182, name: "Tecno Spark 20 Pro+", category: "Phones", brand: "Tecno", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 26,000", rawPrice: 26000, inStock: true, images: ["https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=1000"] },
-    { id: 183, name: "Infinix Hot 40 Pro", category: "Phones", brand: "Infinix", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 23,500", rawPrice: 23500, inStock: true, images: ["https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=1000"] },
-    { id: 184, name: "Oppo A79 5G", category: "Phones", brand: "Oppo", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 32,000", rawPrice: 32000, inStock: true, images: ["https://images.unsplash.com/photo-1598327105666-5b89351aff97?q=80&w=1000"] },
-    { id: 185, name: "Vivo Y36 4G", category: "Phones", brand: "Vivo", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 28,000", rawPrice: 28000, inStock: true, images: ["https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=1000"] },
-    { id: 186, name: "Realme C67", category: "Phones", brand: "Realme", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 22,000", rawPrice: 22000, inStock: true, images: ["https://images.unsplash.com/photo-1598327105666-5b89351aff97?q=80&w=1000"] },
-    { id: 187, name: "Apple iPhone 12 128GB", category: "Phones", brand: "Apple", condition: "Refurbished", warranty: "6 Months", rating: 4, price: "KSh 68,000", rawPrice: 68000, inStock: true, images: ["https://images.unsplash.com/photo-1695048133142-1a20484d2569?q=80&w=1000"] },
-    { id: 188, name: "Samsung Galaxy S23 5G 256GB", category: "Phones", brand: "Samsung", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 110,000", rawPrice: 110000, inStock: true, images: ["https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?q=80&w=1000"] },
-    { id: 189, name: "Google Pixel 8 128GB", category: "Phones", brand: "Google", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 95,000", rawPrice: 95000, inStock: true, images: ["https://images.unsplash.com/photo-1598327105666-5b89351aff97?q=80&w=1000"] },
-    { id: 190, name: "OnePlus 11 5G 256GB", category: "Phones", brand: "OnePlus", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 92,000", rawPrice: 92000, inStock: true, images: ["https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=1000"] },
-    { id: 191, name: "HP ProBook 450 G10 Laptop", category: "Laptops", brand: "HP", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 115,000", rawPrice: 115000, inStock: true, images: ["https://images.unsplash.com/photo-1593642632823-8f785ba67e45?q=80&w=1000"] },
-    { id: 192, name: "Dell Vostro 3520 Laptop", category: "Laptops", brand: "Dell", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 65,000", rawPrice: 65000, inStock: true, images: ["https://images.unsplash.com/photo-1541807084-5c52b6b3adef?q=80&w=1000"] },
-    { id: 193, name: "Lenovo IdeaPad Slim 3", category: "Laptops", brand: "Lenovo", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 58,000", rawPrice: 58000, inStock: true, images: ["https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?q=80&w=1000"] },
-    { id: 194, name: "Acer Extensa 15 Laptop", category: "Laptops", brand: "Acer", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 52,000", rawPrice: 52000, inStock: true, images: ["https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?q=80&w=1000"] },
-    { id: 195, name: "Asus VivoBook 15 OLED", category: "Laptops", brand: "Asus", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 88,000", rawPrice: 88000, inStock: true, images: ["https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?q=80&w=1000"] },
-    { id: 196, name: "Apple MacBook Pro 14\" M3 Pro", category: "Laptops", brand: "Apple", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 270,000", rawPrice: 270000, inStock: true, images: ["https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=1000"] },
-    { id: 197, name: "Sony WF-1000XM5 Wireless Earbuds", category: "Accessories", brand: "Sony", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 32,000", rawPrice: 32000, inStock: true, images: ["https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=1000"] },
-    { id: 198, name: "Bose QuietComfort Ultra Earbuds", category: "Accessories", brand: "Bose", condition: "Brand New", warranty: "1 Year", rating: 5, price: "KSh 35,000", rawPrice: 35000, inStock: true, images: ["https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=1000"] },
-    { id: 199, name: "JBL Tune 720BT Wireless Headphones", category: "Accessories", brand: "JBL", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 9,500", rawPrice: 9500, inStock: true, images: ["https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=1000"] },
-    { id: 200, name: "Anker Soundcore Life Q30 Headphones", category: "Accessories", brand: "Anker", condition: "Brand New", warranty: "1 Year", rating: 4, price: "KSh 11,500", rawPrice: 11500, inStock: true, images: ["https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=1000"] }
-];
-
-const employees = [
-    { name: "Peter Odhiambo", email: "peter@haventech.com", role: "Salesperson", rate: 5 },
-    { name: "Mercy Wanjiku", email: "mercy@haventech.com", role: "Salesperson", rate: 4.5 }
-];
-
-let invoices = [
-    { id: "INV-1001", customer: "John Doe", product: "MacBook Pro 16 M3", salesRep: "Peter Odhiambo", amount: 420000, status: "Paid" },
-    { id: "INV-1002", customer: "Alice Smith", product: "Galaxy S24 Ultra", salesRep: "Mercy Wanjiku", amount: 175000, status: "Pending" }
-];
-
-let cart = [];
-let selectedPaymentMethod = 'mpesa';
-
-function renderProducts(list){
-    const grid = document.getElementById("itemGrid");
-    if(!grid) return;
-    grid.innerHTML = "";
-    if(list.length === 0) {
-        grid.innerHTML = `<div style="grid-column: 1/-1; padding: 40px; text-align:center; color:#888;">No tech products match your filter options.</div>`;
-        return;
-    }
-    list.forEach((item) => {
-        grid.innerHTML += `
-        <div class="item-card">
-            <img src="${item.images[0]}" class="item-image">
-            <div class="card-body">
-                <div class="item-title">${item.name}</div>
-                <div class="stars">${'★'.repeat(item.rating)}${'☆'.repeat(5 - item.rating)}</div>
-                <div style="font-size:18px; font-weight:bold; color:#2563eb; margin-bottom:10px;">${item.price}</div>
-                <div class="item-info">
-                    <div><i class="fa fa-tags"></i> ${item.category}</div>
-                    <div><i class="fa fa-copyright"></i> ${item.brand}</div>
-                    <div><i class="fa fa-shield-halved"></i> ${item.warranty}</div>
-                    <div><i class="fa fa-check-circle"></i> ${item.inStock ? 'In Stock' : 'Out of Stock'}</div>
+                    <p id="sidebar-rate-badge" class="text-[10px] font-mono text-emerald-400 mt-1.5">1 USD = 1.00 USD (Base)</p>
                 </div>
-                <div class="card-buttons">
-                    <button class="add-cart-btn" onclick="addToCart(${item.id})"><i class="fa fa-cart-plus"></i> Cart</button>
-                    <button class="inquiry-btn" onclick="openModal(${item.id})">Inquire</button>
-                    <button class="view-btn" onclick="openModal(${item.id})">Details</button>
+
+                <!-- Primary Navigation Items -->
+                <div>
+                    <p class="sidebar-label text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500 px-2.5 mb-2">Store Navigation</p>
+                    <nav class="space-y-1">
+                        <button onclick="switchNav('catalog')" id="nav-catalog" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium bg-cobalt-600 text-white shadow-sm transition-all">
+                            <span class="flex items-center gap-3 min-w-0">
+                                <i data-lucide="cpu" class="w-4 h-4 shrink-0"></i>
+                                <span class="sidebar-label truncate">All Hardware</span>
+                            </span>
+                            <span id="nav-catalog-badge" class="sidebar-label text-xs font-mono bg-obsidian-950/60 text-white px-2 py-0.5 rounded-full">14</span>
+                        </button>
+
+                        <button onclick="switchNav('wishlist')" id="nav-wishlist" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-all">
+                            <span class="flex items-center gap-3 min-w-0">
+                                <i data-lucide="heart" class="w-4 h-4 text-rose-400 shrink-0"></i>
+                                <span class="sidebar-label truncate">Saved Wishlist</span>
+                            </span>
+                            <span id="nav-wishlist-badge" class="sidebar-label text-xs font-mono bg-slate-800 text-slate-200 px-2 py-0.5 rounded-full">0</span>
+                        </button>
+
+                        <button onclick="openCartDrawer()" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-all">
+                            <span class="flex items-center gap-3 min-w-0">
+                                <i data-lucide="shopping-cart" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                                <span class="sidebar-label truncate">Shopping Cart</span>
+                            </span>
+                            <span id="nav-cart-badge" class="sidebar-label text-[11px] font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded-full font-semibold">0 • $0</span>
+                        </button>
+
+                        <button onclick="switchNav('compare')" id="nav-compare" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-all">
+                            <span class="flex items-center gap-3 min-w-0">
+                                <i data-lucide="columns-3" class="w-4 h-4 text-cobalt-400 shrink-0"></i>
+                                <span class="sidebar-label truncate">Compare Specs</span>
+                            </span>
+                            <span id="nav-compare-badge" class="sidebar-label text-xs font-mono bg-slate-800 text-cobalt-300 px-2 py-0.5 rounded-full">2/3</span>
+                        </button>
+
+                        <button onclick="openBulkModal()" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-all">
+                            <span class="flex items-center gap-3 min-w-0">
+                                <i data-lucide="building-2" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                                <span class="sidebar-label truncate">Corporate & Bulk Quote</span>
+                            </span>
+                            <span class="sidebar-label text-[10px] font-mono uppercase bg-amber-500/20 text-amber-300 px-1.5 py-0.5 rounded">B2B</span>
+                        </button>
+                    </nav>
+                </div>
+
+                <!-- Dynamic Hardware Filters -->
+                <div id="sidebar-filters-panel" class="sidebar-label space-y-5 pt-4 border-t border-slate-800">
+                    <div class="flex items-center justify-between px-1">
+                        <span class="text-xs font-mono font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+                            <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-cobalt-400"></i>
+                            Hardware Filters
+                        </span>
+                        <button onclick="resetAllFilters()" class="text-xs text-cobalt-400 hover:text-cobalt-300 underline underline-offset-2 font-medium">
+                            Reset All Filters
+                        </button>
+                    </div>
+
+                    <!-- 1. Department / Category Checkboxes -->
+                    <div class="space-y-2">
+                        <label class="text-xs font-semibold text-slate-300 block">Department / Category</label>
+                        <div class="space-y-1.5 text-xs text-slate-300">
+                            <label class="flex items-center gap-2.5 cursor-pointer hover:text-white">
+                                <input type="checkbox" value="Smartphones" checked onchange="syncCategoryCheckboxes()" class="dept-cb rounded border-slate-600 bg-slate-800 text-cobalt-600 focus:ring-cobalt-500">
+                                <span>Smartphones</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 cursor-pointer hover:text-white">
+                                <input type="checkbox" value="Laptops & Workstations" checked onchange="syncCategoryCheckboxes()" class="dept-cb rounded border-slate-600 bg-slate-800 text-cobalt-600 focus:ring-cobalt-500">
+                                <span>Laptops & Workstations</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 cursor-pointer hover:text-white">
+                                <input type="checkbox" value="Printers & Scanners" checked onchange="syncCategoryCheckboxes()" class="dept-cb rounded border-slate-600 bg-slate-800 text-cobalt-600 focus:ring-cobalt-500">
+                                <span>Printers & Scanners</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 cursor-pointer hover:text-white">
+                                <input type="checkbox" value="Accessories & Peripherals" checked onchange="syncCategoryCheckboxes()" class="dept-cb rounded border-slate-600 bg-slate-800 text-cobalt-600 focus:ring-cobalt-500">
+                                <span>Accessories & Peripherals</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 2. Brand Filter Checkboxes -->
+                    <div class="space-y-2">
+                        <label class="text-xs font-semibold text-slate-300 block">Manufacturer / Brand</label>
+                        <div class="grid grid-cols-2 gap-1.5 text-xs text-slate-300">
+                            <label class="flex items-center gap-2 cursor-pointer hover:text-white"><input type="checkbox" value="Apple" checked onchange="applyFilters()" class="brand-cb rounded border-slate-600 bg-slate-800 text-cobalt-600"> Apple</label>
+                            <label class="flex items-center gap-2 cursor-pointer hover:text-white"><input type="checkbox" value="Samsung" checked onchange="applyFilters()" class="brand-cb rounded border-slate-600 bg-slate-800 text-cobalt-600"> Samsung</label>
+                            <label class="flex items-center gap-2 cursor-pointer hover:text-white"><input type="checkbox" value="Google" checked onchange="applyFilters()" class="brand-cb rounded border-slate-600 bg-slate-800 text-cobalt-600"> Google</label>
+                            <label class="flex items-center gap-2 cursor-pointer hover:text-white"><input type="checkbox" value="Dell" checked onchange="applyFilters()" class="brand-cb rounded border-slate-600 bg-slate-800 text-cobalt-600"> Dell</label>
+                            <label class="flex items-center gap-2 cursor-pointer hover:text-white"><input type="checkbox" value="HP" checked onchange="applyFilters()" class="brand-cb rounded border-slate-600 bg-slate-800 text-cobalt-600"> HP</label>
+                            <label class="flex items-center gap-2 cursor-pointer hover:text-white"><input type="checkbox" value="Lenovo" checked onchange="applyFilters()" class="brand-cb rounded border-slate-600 bg-slate-800 text-cobalt-600"> Lenovo</label>
+                            <label class="flex items-center gap-2 cursor-pointer hover:text-white"><input type="checkbox" value="Epson" checked onchange="applyFilters()" class="brand-cb rounded border-slate-600 bg-slate-800 text-cobalt-600"> Epson</label>
+                            <label class="flex items-center gap-2 cursor-pointer hover:text-white"><input type="checkbox" value="Canon" checked onchange="applyFilters()" class="brand-cb rounded border-slate-600 bg-slate-800 text-cobalt-600"> Canon</label>
+                            <label class="flex items-center gap-2 cursor-pointer hover:text-white"><input type="checkbox" value="Logitech" checked onchange="applyFilters()" class="brand-cb rounded border-slate-600 bg-slate-800 text-cobalt-600"> Logitech</label>
+                            <label class="flex items-center gap-2 cursor-pointer hover:text-white"><input type="checkbox" value="Anker" checked onchange="applyFilters()" class="brand-cb rounded border-slate-600 bg-slate-800 text-cobalt-600"> Anker</label>
+                            <label class="flex items-center gap-2 cursor-pointer hover:text-white"><input type="checkbox" value="CalDigit" checked onchange="applyFilters()" class="brand-cb rounded border-slate-600 bg-slate-800 text-cobalt-600"> CalDigit</label>
+                        </div>
+                    </div>
+
+                    <!-- 3. Dynamic Multi-Currency Budget Slider & Min/Max Inputs -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center text-xs">
+                            <label class="font-semibold text-slate-300">Max Budget (<span id="budget-curr-code">USD</span>)</label>
+                            <span id="budget-slider-label" class="font-mono text-cobalt-400 font-semibold">Any Price</span>
+                        </div>
+                        <input type="range" id="filter-budget-slider" min="50" max="2600" step="50" value="2600" oninput="handleBudgetSlider(this.value)" class="w-full accent-cobalt-500 bg-slate-800 h-1.5 rounded-lg cursor-pointer">
+                        <div class="grid grid-cols-2 gap-2 pt-1">
+                            <div>
+                                <input type="number" id="filter-min-price" placeholder="Min" onchange="applyFilters()" class="w-full bg-slate-800 border border-slate-700 text-white font-mono text-xs rounded-xl px-2.5 py-2 focus:outline-none focus:border-cobalt-500 placeholder:text-slate-500">
+                            </div>
+                            <div>
+                                <input type="number" id="filter-max-price" placeholder="Max" onchange="handleMaxBudgetInput(this.value)" class="w-full bg-slate-800 border border-slate-700 text-white font-mono text-xs rounded-xl px-2.5 py-2 focus:outline-none focus:border-cobalt-500 placeholder:text-slate-500">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4. Condition & Availability Toggles -->
+                    <div class="space-y-2">
+                        <label class="text-xs font-semibold text-slate-300 block">Condition & Stock</label>
+                        <div class="space-y-1.5 text-xs text-slate-300">
+                            <label class="flex items-center gap-2.5 cursor-pointer hover:text-white">
+                                <input type="checkbox" value="Brand New" checked onchange="applyFilters()" class="cond-cb rounded border-slate-600 bg-slate-800 text-cobalt-600">
+                                <span>Brand New Sealed</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 cursor-pointer hover:text-white">
+                                <input type="checkbox" value="Certified Refurbished" checked onchange="applyFilters()" class="cond-cb rounded border-slate-600 bg-slate-800 text-cobalt-600">
+                                <span>Certified Refurbished</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 cursor-pointer hover:text-white pt-1 border-t border-slate-800">
+                                <input type="checkbox" id="filter-instock-only" onchange="applyFilters()" class="rounded border-slate-600 bg-slate-800 text-emerald-500">
+                                <span class="text-emerald-400 font-medium">In Stock Ready to Ship</span>
+                            </label>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>`;
-    });
-}
+        </aside>
 
-function showPage(page, navElement) {
-    if(navElement) {
-        document.querySelectorAll('.nav a').forEach(el => el.classList.remove('active-nav'));
-        navElement.classList.add('active-nav');
-    }
+        <!-- MAIN STOREFRONT CONTENT -->
+        <div class="flex-1 flex flex-col min-w-0">
+            
+            <!-- STICKY TOP HEADER BAR -->
+            <header class="sticky top-0 z-20 bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 sm:px-6 lg:px-8 py-3.5 shadow-2xs">
+                <div class="max-w-7xl mx-auto space-y-3">
+                    
+                    <!-- Row 1: Mobile Menu + Search Bar + Global Multi-Currency Bar + Cart -->
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-2.5 flex-1 min-w-[240px]">
+                            <button onclick="toggleMobileSidebar(true)" class="lg:hidden p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-obsidian-900 border border-slate-300" aria-label="Open Filters">
+                                <i data-lucide="panel-left" class="w-5 h-5"></i>
+                            </button>
 
-    const catalogSec = document.getElementById("catalogSection");
-    const topSearchSec = document.getElementById("topSearchSection");
-    const filterSidebar = document.getElementById("mainFilterSidebar");
-    const deliverySec = document.getElementById("deliverySection");
-    const contactSec = document.getElementById("contactSection");
-    const pageTitle = document.getElementById("pageSectionTitle");
+                            <div class="relative flex-1 max-w-xl">
+                                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3"></i>
+                                <input type="text" id="search-input" oninput="applyFilters()" placeholder="Search SKU, model, CPU, printer PPM, Thunderbolt dock, toner..." class="w-full bg-slate-50 border border-slate-300 focus:border-cobalt-600 focus:bg-white rounded-xl pl-10 pr-4 py-2 text-sm text-obsidian-900 placeholder:text-slate-400 focus:outline-none transition-all">
+                            </div>
+                        </div>
 
-    catalogSec.style.display = "none";
-    topSearchSec.style.display = "none";
-    filterSidebar.style.display = "none";
-    deliverySec.style.display = "none";
-    contactSec.style.display = "none";
+                        <!-- Right Controls: Multi-Currency Switcher + Exchange Rate Pill + Sort + Cart -->
+                        <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+                            
+                            <!-- Global Multi-Currency Selector + Live Exchange Rate Popover Trigger -->
+                            <div class="relative flex items-center bg-obsidian-900 text-white rounded-xl p-1 border border-slate-700 shadow-xs">
+                                <select id="header-currency-select" onchange="changeCurrency(this.value)" aria-label="Select Currency" class="bg-transparent text-white text-xs font-bold pl-2.5 pr-6 py-1.5 appearance-none focus:outline-none cursor-pointer">
+                                    <option value="USD" class="bg-obsidian-900">USD ($)</option>
+                                    <option value="KES" class="bg-obsidian-900">KES (KSh)</option>
+                                    <option value="EUR" class="bg-obsidian-900">EUR (€)</option>
+                                    <option value="GBP" class="bg-obsidian-900">GBP (£)</option>
+                                    <option value="AED" class="bg-obsidian-900">AED (AED)</option>
+                                    <option value="ZAR" class="bg-obsidian-900">ZAR (R)</option>
+                                </select>
+                                <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 -ml-5 mr-2 pointer-events-none"></i>
+                                
+                                <button type="button" onclick="toggleRatePopover()" id="header-rate-pill" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-mono text-emerald-400 border border-slate-700 transition-colors" title="Click to customize exchange rate">
+                                    <span id="header-rate-text">1 USD = 1.00 USD</span>
+                                    <i data-lucide="settings-2" class="w-3 h-3 text-slate-400"></i>
+                                </button>
 
-    if (page === 'storefront') {
-        catalogSec.style.display = "block";
-        topSearchSec.style.display = "flex";
-        filterSidebar.style.display = "block";
-        pageTitle.innerText = "Featured Electronics";
-        renderProducts(products);
-    } else if (page === 'laptops') {
-        catalogSec.style.display = "block";
-        topSearchSec.style.display = "flex";
-        filterSidebar.style.display = "block";
-        pageTitle.innerText = "Laptops & Computers";
-        renderProducts(products.filter(p => p.category === 'Laptops'));
-    } else if (page === 'phones') {
-        catalogSec.style.display = "block";
-        topSearchSec.style.display = "flex";
-        filterSidebar.style.display = "block";
-        pageTitle.innerText = "Smartphones & Mobile Devices";
-        renderProducts(products.filter(p => p.category === 'Phones'));
-    } else if (page === 'printers') {
-        catalogSec.style.display = "block";
-        topSearchSec.style.display = "flex";
-        filterSidebar.style.display = "block";
-        pageTitle.innerText = "Printers & Office Equipment";
-        renderProducts(products.filter(p => p.category === 'Printers'));
-    } else if (page === 'accessories') {
-        catalogSec.style.display = "block";
-        topSearchSec.style.display = "flex";
-        filterSidebar.style.display = "block";
-        pageTitle.innerText = "Accessories, Audio & Peripherals";
-        renderProducts(products.filter(p => p.category === 'Accessories'));
-    } else if (page === 'delivery') {
-        deliverySec.style.display = "block";
-    } else if (page === 'contact') {
-        contactSec.style.display = "block";
-    }
-}
+                                <!-- Custom Exchange Rate Popover -->
+                                <div id="rate-popover" class="hidden absolute right-0 top-12 w-72 bg-white text-slate-800 rounded-2xl shadow-2xl border border-slate-200 p-4 z-50">
+                                    <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+                                        <span class="text-xs font-bold text-obsidian-900">FX Exchange Rate Settings</span>
+                                        <button onclick="toggleRatePopover()" class="text-slate-400 hover:text-slate-700"><i data-lucide="x" class="w-4 h-4"></i></button>
+                                    </div>
+                                    <p class="text-[11px] text-slate-500 mt-2">Customize the conversion multiplier relative to <strong>1.00 USD</strong> for <strong id="popover-curr-name">USD</strong>:</p>
+                                    <div class="mt-2.5 flex items-center gap-2">
+                                        <span class="text-xs font-mono text-slate-500">1 USD =</span>
+                                        <input type="number" step="0.01" min="0.01" id="custom-rate-input" class="flex-1 bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-mono font-bold text-obsidian-900 focus:outline-none focus:border-cobalt-600">
+                                        <button onclick="saveCustomRate()" class="px-3 py-1.5 rounded-lg bg-cobalt-600 hover:bg-cobalt-700 text-white text-xs font-semibold">Apply</button>
+                                    </div>
+                                    <button onclick="resetDefaultRates()" class="mt-2.5 text-[11px] text-cobalt-600 hover:underline">Restore official market rates</button>
+                                </div>
+                            </div>
 
-function openModal(id){
-    const item = products.find(p => p.id === id);
-    document.getElementById("itemModal").style.display = "flex";
-    document.getElementById("modalMainImage").src = item.images[0];
-    document.getElementById("modalTitle").innerText = item.name;
-    document.getElementById("modalStars").innerText = '★'.repeat(item.rating) + '☆'.repeat(5 - item.rating);
-    document.getElementById("modalPriceText").innerText = item.price;
-    document.getElementById("modalItemInfo").innerHTML = `
-        <div>Category: <b>${item.category}</b></div>
-        <div>Brand: <b>${item.brand}</b></div>
-        <div>Condition: <b>${item.condition}</b></div>
-        <div>Warranty: <b>${item.warranty}</b></div>`;
+                            <!-- Sort Selector -->
+                            <div class="relative">
+                                <select id="sort-select" onchange="applyFilters()" class="bg-slate-50 border border-slate-300 hover:border-slate-400 rounded-xl pl-3 pr-7 py-2 text-xs font-semibold text-slate-700 appearance-none focus:outline-none focus:border-cobalt-600 cursor-pointer">
+                                    <option value="featured">Sort: Featured</option>
+                                    <option value="price-asc">Price: Low to High</option>
+                                    <option value="price-desc">Price: High to Low</option>
+                                    <option value="rating-desc">Top Rated</option>
+                                </select>
+                                <i data-lucide="arrow-up-down" class="w-3.5 h-3.5 text-slate-500 absolute right-2.5 top-2.5 pointer-events-none"></i>
+                            </div>
 
-    const related = products.filter(p => p.category === item.category && p.id !== item.id);
-    const relatedGrid = document.getElementById("relatedGrid");
-    relatedGrid.innerHTML = "";
-    if(related.length === 0) {
-        relatedGrid.innerHTML = "<p style='font-size:13px; color:#777;'>No other related items found in this category.</p>";
-    } else {
-        related.forEach(rel => {
-            relatedGrid.innerHTML += `
-            <div class="related-card" onclick="openModal(${rel.id})">
-                <img src="${rel.images[0]}">
-                <div style="font-size:12px; font-weight:bold; margin-top:5px;">${rel.name}</div>
-                <div style="font-size:12px; color:#2563eb;">${rel.price}</div>
-            </div>`;
-        });
-    }
-}
+                            <!-- Shopping Cart Header Button -->
+                            <button onclick="openCartDrawer()" class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-obsidian-900 hover:bg-cobalt-600 text-white text-xs font-semibold transition-colors shadow-xs">
+                                <i data-lucide="shopping-cart" class="w-4 h-4 text-emerald-400"></i>
+                                <span id="header-cart-total" class="font-mono">$0.00</span>
+                                <span id="header-cart-count" class="px-1.5 py-0.2 rounded-full bg-cobalt-500 text-white font-mono text-[11px]">0</span>
+                            </button>
+                        </div>
+                    </div>
 
-function closeModal(id){ document.getElementById(id).style.display = "none"; }
+                    <!-- Row 2: Quick Department Filter Pills -->
+                    <div class="flex items-center gap-2 overflow-x-auto pb-0.5" id="quick-dept-bar">
+                        <button onclick="quickFilterDept('all')" data-dept="all" class="dept-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-cobalt-600 text-white shadow-2xs transition-all">All Departments (14)</button>
+                        <button onclick="quickFilterDept('Smartphones')" data-dept="Smartphones" class="dept-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition-all">Smartphones</button>
+                        <button onclick="quickFilterDept('Laptops & Workstations')" data-dept="Laptops & Workstations" class="dept-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition-all">Laptops & Workstations</button>
+                        <button onclick="quickFilterDept('Printers & Scanners')" data-dept="Printers & Scanners" class="dept-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition-all">Printers & Scanners</button>
+                        <button onclick="quickFilterDept('Accessories & Peripherals')" data-dept="Accessories & Peripherals" class="dept-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition-all">Accessories & Peripherals</button>
+                    </div>
+                </div>
+            </header>
 
-/* Cart & Checkout */
-function addToCart(id) {
-    const item = products.find(p => p.id === id);
-    const existing = cart.find(c => c.id === id);
-    if(existing) { existing.qty += 1; }
-    else { cart.push({ ...item, qty: 1 }); }
-    updateCartUI();
-    alert(`${item.name} added to cart!`);
-}
+            <!-- MAIN VIEWPORT -->
+            <main class="flex-1 px-4 sm:px-6 lg:px-8 py-6 max-w-7xl w-full mx-auto">
+                
+                <!-- VIEW 1: CATALOG / WISHLIST -->
+                <div id="view-catalog">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
+                        <div>
+                            <div class="flex items-center gap-2.5">
+                                <h1 id="page-title" class="font-extrabold text-2xl sm:text-3xl text-obsidian-900 tracking-tight">Enterprise & Consumer Hardware</h1>
+                                <span id="results-badge" class="px-2.5 py-0.5 rounded-full bg-cobalt-50 text-cobalt-700 border border-cobalt-200 font-mono font-semibold text-xs">14 Items</span>
+                            </div>
+                            <p id="page-subtitle" class="text-sm text-slate-500 mt-1">Factory-sealed smartphones, workstations, laser/inktank printers, and Thunderbolt accessories with multi-currency checkout.</p>
+                        </div>
 
-function updateCartUI() {
-    document.getElementById("cartCount").innerText = cart.reduce((sum, item) => sum + item.qty, 0);
-    const cartList = document.getElementById("cartItemsList");
-    cartList.innerHTML = "";
-    let total = 0;
-    cart.forEach((item, idx) => {
-        const itemTotal = item.rawPrice * item.qty;
-        total += itemTotal;
-        cartList.innerHTML += `
-        <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid #eee;">
-            <div>
-                <b>${item.name}</b><br>
-                <small>${item.price} x ${item.qty}</small>
+                        <!-- Quick Compare Switch -->
+                        <button onclick="switchNav('compare')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-xs font-semibold text-obsidian-900 shadow-2xs self-start sm:self-auto">
+                            <i data-lucide="columns-3" class="w-4 h-4 text-cobalt-600"></i>
+                            <span>Compare Selected (<span id="inline-compare-count">2</span>/3)</span>
+                        </button>
+                    </div>
+
+                    <!-- Product Grid -->
+                    <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                        <!-- Cards injected dynamically -->
+                    </div>
+
+                    <!-- Empty State -->
+                    <div id="empty-state" class="hidden bg-white rounded-2xl border border-slate-200 p-12 text-center my-6">
+                        <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-600 flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="search-x" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="font-bold text-xl text-obsidian-900">No hardware matches your active filters</h3>
+                        <p class="text-sm text-slate-500 max-w-md mx-auto mt-1.5">Try increasing your budget ceiling, enabling more brands, or resetting department filters.</p>
+                        <button onclick="resetAllFilters()" class="mt-5 px-5 py-2.5 rounded-xl bg-cobalt-600 hover:bg-cobalt-700 text-white text-sm font-semibold transition-colors">
+                            Reset All Filters
+                        </button>
+                    </div>
+                </div>
+
+                <!-- VIEW 2: SIDE-BY-SIDE HARDWARE SPEC COMPARISON VIEW -->
+                <div id="view-compare" class="hidden space-y-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs">
+                        <div>
+                            <span class="text-[11px] font-mono uppercase tracking-wider text-cobalt-600 font-bold">Hardware Benchmark Matrix</span>
+                            <h2 class="font-extrabold text-2xl text-obsidian-900">Side-by-Side Spec Comparison</h2>
+                            <p class="text-xs text-slate-500 mt-0.5">Compare up to 3 smartphones, laptops, printers, or accessories in <strong id="compare-curr-label">USD</strong>.</p>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <button onclick="clearCompare()" class="px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-100 text-xs font-semibold text-slate-700">Clear Selection</button>
+                            <button onclick="switchNav('catalog')" class="px-4 py-2 rounded-xl bg-cobalt-600 hover:bg-cobalt-700 text-white text-xs font-semibold">Back to Catalog</button>
+                        </div>
+                    </div>
+
+                    <div id="compare-matrix-container" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <!-- Matrix injected dynamically -->
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- PRODUCT DETAIL & SPEC INSPECTOR MODAL -->
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-obsidian-950/75 backdrop-blur-xs p-3 sm:p-6">
+        <div class="max-w-5xl mx-auto bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden my-4">
+            <div class="grid grid-cols-1 lg:grid-cols-12">
+                
+                <!-- Left Image & Warranty Column -->
+                <div class="lg:col-span-5 bg-slate-100 p-6 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-slate-200">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span id="modal-brand-badge" class="px-3 py-1 rounded-full bg-obsidian-900 text-white font-mono text-xs font-semibold">Apple</span>
+                            <span id="modal-stock-badge" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-semibold text-xs flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-emerald-500"></span> In Stock
+                            </span>
+                        </div>
+                        <div class="h-64 sm:h-72 rounded-2xl overflow-hidden bg-white border border-slate-200 shadow-xs">
+                            <img id="modal-img" src="" alt="Product Hardware" onerror="this.src='https://placehold.co/600x600/0f172a/ffffff?text=VoltGrid+Hardware'" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+
+                    <!-- Warranty & Installment Estimator Box -->
+                    <div class="mt-6 bg-obsidian-900 text-white rounded-2xl p-4 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-semibold text-cobalt-400 flex items-center gap-1.5">
+                                <i data-lucide="shield-check" class="w-4 h-4"></i>
+                                <span id="modal-warranty">2-Year Official Warranty</span>
+                            </span>
+                            <span class="text-[11px] font-mono text-slate-400" id="modal-sku">SKU: VG-901</span>
+                        </div>
+                        <div class="pt-2 border-t border-slate-800 flex items-baseline justify-between">
+                            <span class="text-xs text-slate-300">12-Mo Zero-Interest Plan:</span>
+                            <span id="modal-installment" class="font-mono font-bold text-base text-emerald-400">$99.92 / mo</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Technical Specs, Variant Selector & Compatible Cross-Sell -->
+                <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-6">
+                    <div>
+                        <div class="flex items-start justify-between gap-4">
+                            <div>
+                                <span id="modal-dept" class="text-xs font-mono uppercase tracking-wider text-cobalt-600 font-bold">Smartphones</span>
+                                <h2 id="modal-title" class="font-extrabold text-2xl sm:text-3xl text-obsidian-900 mt-0.5 leading-tight">iPhone 16 Pro Max 256GB</h2>
+                            </div>
+                            <button onclick="closeDetailModal()" class="p-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600">
+                                <i data-lucide="x" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+
+                        <!-- Converted Price & Strikethrough -->
+                        <div class="flex items-baseline gap-3 mt-3">
+                            <span id="modal-price" class="font-mono font-extrabold text-3xl text-obsidian-900">$1,199.00</span>
+                            <span id="modal-orig-price" class="font-mono text-base text-slate-400 line-through">$1,299.00</span>
+                            <span id="modal-curr-pill" class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-mono text-[11px] font-semibold">USD</span>
+                        </div>
+
+                        <p id="modal-desc" class="text-sm text-slate-600 mt-3 leading-relaxed"></p>
+
+                        <!-- Interactive Variant Selector (Updates Price Live in Active Currency) -->
+                        <div class="mt-5">
+                            <label class="text-xs font-bold uppercase tracking-wider text-slate-500 block mb-2">Configuration / Bundle Variant</label>
+                            <div id="modal-variants" class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                <!-- Variants injected dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Full Technical Spec Table -->
+                        <div class="mt-5">
+                            <label class="text-xs font-bold uppercase tracking-wider text-slate-500 block mb-2">Technical Specifications</label>
+                            <div id="modal-spec-table" class="grid grid-cols-2 gap-2 bg-slate-50 p-3.5 rounded-2xl border border-slate-200 text-xs">
+                                <!-- Specs injected dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Compatible Accessories Cross-Sell -->
+                        <div class="mt-5">
+                            <label class="text-xs font-bold uppercase tracking-wider text-cobalt-600 block mb-2">Recommended Compatible Add-On</label>
+                            <div id="modal-cross-sell" class="bg-cobalt-50/70 border border-cobalt-200 rounded-2xl p-3 flex items-center justify-between gap-3">
+                                <!-- Cross-sell item injected dynamically -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Modal Bottom Actions -->
+                    <div class="pt-4 border-t border-slate-200 flex items-center justify-between gap-3">
+                        <button id="modal-wishlist-btn" onclick="toggleWishlistCurrentModal()" class="px-4 py-3 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 font-semibold text-xs flex items-center gap-2">
+                            <i data-lucide="heart" class="w-4 h-4"></i>
+                            <span>Wishlist</span>
+                        </button>
+                        <button onclick="addCurrentModalToCart()" class="flex-1 py-3 px-6 rounded-xl bg-cobalt-600 hover:bg-cobalt-700 text-white font-bold text-sm shadow-lg shadow-cobalt-600/20 transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                            <span>Add Configuration to Cart</span>
+                        </button>
+                    </div>
+                </div>
             </div>
-            <div>
-                <b>KSh ${itemTotal.toLocaleString()}</b>
-                <button onclick="removeFromCart(${idx})" style="background:none; border:none; color:red; margin-left:8px; cursor:pointer;"><i class="fa fa-trash"></i></button>
+        </div>
+    </div>
+
+    <!-- SLIDE-OVER MULTI-CURRENCY SHOPPING CART DRAWER -->
+    <div id="cart-backdrop" onclick="closeCartDrawer()" class="fixed inset-0 bg-obsidian-950/65 backdrop-blur-xs z-50 hidden"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-screen w-full max-w-md bg-white border-l border-slate-200 flex flex-col transition-transform duration-300 translate-x-full shadow-2xl">
+        <div class="p-5 bg-obsidian-900 text-white flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <i data-lucide="shopping-cart" class="w-5 h-5 text-emerald-400"></i>
+                <h3 class="font-bold text-lg">Hardware Cart</h3>
             </div>
-        </div>`;
-    });
-    document.getElementById("cartTotalPrice").innerText = `KSh ${total.toLocaleString()}`;
-}
+            <button onclick="closeCartDrawer()" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
 
-function removeFromCart(index) {
-    cart.splice(index, 1);
-    updateCartUI();
-}
+        <!-- In-Cart Currency Switcher Bar -->
+        <div class="px-5 py-3 bg-slate-100 border-b border-slate-200 flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-slate-600">Checkout Currency:</span>
+            <select id="cart-currency-select" onchange="changeCurrency(this.value)" class="bg-white border border-slate-300 rounded-lg px-2.5 py-1 text-xs font-mono font-bold text-obsidian-900 focus:outline-none focus:border-cobalt-600">
+                <option value="USD">USD ($)</option>
+                <option value="KES">KES (KSh)</option>
+                <option value="EUR">EUR (€)</option>
+                <option value="GBP">GBP (£)</option>
+                <option value="AED">AED (AED)</option>
+                <option value="ZAR">ZAR (R)</option>
+            </select>
+        </div>
 
-function openCartModal() {
-    updateCartUI();
-    document.getElementById("cartModal").style.display = "flex";
-}
+        <!-- Cart Items Scrollable List -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3">
+            <!-- Cart items injected dynamically -->
+        </div>
 
-function selectPayment(method) {
-    selectedPaymentMethod = method;
-    document.querySelectorAll('.payment-method-card').forEach(el => el.classList.remove('active'));
-    if(method === 'mpesa') {
-        document.getElementById('payMpesa').classList.add('active');
-        document.getElementById('mpesaFields').style.display = 'block';
-        document.getElementById('cardFields').style.display = 'none';
-    } else if(method === 'card') {
-        document.getElementById('payCard').classList.add('active');
-        document.getElementById('mpesaFields').style.display = 'none';
-        document.getElementById('cardFields').style.display = 'grid';
-    } else {
-        document.getElementById('payCod').classList.add('active');
-        document.getElementById('mpesaFields').style.display = 'none';
-        document.getElementById('cardFields').style.display = 'none';
-    }
-}
+        <!-- Cart Totals & Promo Code Footer -->
+        <div class="p-5 border-t border-slate-200 bg-slate-50 space-y-3">
+            <!-- Promo Code Input ("VOLT10") -->
+            <div class="flex gap-2">
+                <input type="text" id="promo-code-input" placeholder="Promo code (try VOLT10)" class="flex-1 bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs font-mono uppercase focus:outline-none focus:border-cobalt-600">
+                <button type="button" onclick="applyPromoCode()" class="px-4 py-2 rounded-xl bg-obsidian-900 hover:bg-obsidian-800 text-white text-xs font-semibold">Apply</button>
+            </div>
 
-function processPayment(e) {
-    e.preventDefault();
-    if(cart.length === 0) { alert("Your cart is empty!"); return; }
-    if(selectedPaymentMethod === 'mpesa') {
-        alert("STK Push prompt sent to your mobile phone. Please enter M-Pesa PIN to complete payment.");
-    } else {
-        alert("Order successfully placed!");
-    }
-    cart = [];
-    updateCartUI();
-    closeModal("cartModal");
-}
+            <!-- Totals Breakdown -->
+            <div class="space-y-1.5 pt-2 border-t border-slate-200 text-xs">
+                <div class="flex justify-between text-slate-600">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal" class="font-mono font-semibold">$0.00</span>
+                </div>
+                <div id="cart-discount-row" class="hidden flex justify-between text-emerald-600 font-semibold">
+                    <span>Promo Discount (VOLT10 - 10%)</span>
+                    <span id="cart-discount" class="font-mono">-$0.00</span>
+                </div>
+                <div class="flex justify-between text-slate-600">
+                    <span>Estimated VAT / Tax (8%)</span>
+                    <span id="cart-tax" class="font-mono">$0.00</span>
+                </div>
+                <div class="flex justify-between text-base font-extrabold text-obsidian-900 pt-2 border-t border-slate-200">
+                    <span>Total Payable</span>
+                    <span id="cart-grand-total" class="font-mono text-cobalt-600 text-lg">$0.00</span>
+                </div>
+            </div>
 
-/* Admin Logic */
-document.getElementById("mainLogo").addEventListener("click", () => {
-    document.getElementById("adminLoginModal").style.display = "flex";
-});
+            <button onclick="processCheckout()" class="w-full py-3.5 px-5 rounded-xl bg-cobalt-600 hover:bg-cobalt-700 text-white font-bold text-sm shadow-lg shadow-cobalt-600/20 transition-all flex items-center justify-center gap-2">
+                <i data-lucide="lock" class="w-4 h-4"></i>
+                <span>Complete Order & Generate Receipt</span>
+            </button>
+        </div>
+    </aside>
 
-document.getElementById("adminLoginForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const email = document.getElementById("adminEmail").value;
-    const pwd = document.getElementById("adminPassword").value;
+    <!-- ORDER RECEIPT CONFIRMATION MODAL -->
+    <div id="receipt-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-obsidian-950/80 backdrop-blur-xs p-4 flex items-center justify-center">
+        <div class="max-w-lg w-full bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="bg-emerald-600 text-white p-6 text-center">
+                <div class="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center mx-auto mb-3">
+                    <i data-lucide="check" class="w-6 h-6"></i>
+                </div>
+                <h3 class="font-extrabold text-xl">Hardware Order Confirmed</h3>
+                <p id="receipt-order-id" class="font-mono text-xs text-emerald-100 mt-1">Invoice #VG-884920</p>
+            </div>
+            <div class="p-6 space-y-4">
+                <div id="receipt-body" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs space-y-2 font-mono">
+                    <!-- Receipt line items injected dynamically -->
+                </div>
+                <div class="flex items-center justify-end gap-3">
+                    <button onclick="window.print()" class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-100 text-xs font-semibold text-slate-700 flex items-center gap-1.5">
+                        <i data-lucide="printer" class="w-4 h-4"></i> Print Receipt
+                    </button>
+                    <button onclick="closeReceiptModal()" class="px-5 py-2.5 rounded-xl bg-obsidian-900 hover:bg-obsidian-800 text-white text-xs font-semibold">
+                        Continue Shopping
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
 
-    if(email === "adminacaciabooks@gmail.com" && pwd === "admin123") {
-        closeModal("adminLoginModal");
-        activateAdminDashboard();
-    } else { 
-        alert("Invalid credentials. Access denied."); 
-    }
-});
+    <!-- CORPORATE & BULK QUOTE MODAL (B2B) -->
+    <div id="bulk-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-obsidian-950/75 backdrop-blur-xs p-3 sm:p-6">
+        <div class="max-w-lg mx-auto bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden my-8">
+            <div class="bg-obsidian-900 text-white px-6 py-5 flex items-center justify-between">
+                <div>
+                    <span class="text-[11px] font-mono uppercase tracking-widest text-amber-400 font-semibold">Enterprise Procurement</span>
+                    <h3 class="font-extrabold text-xl">Corporate & Bulk IT Quote</h3>
+                </div>
+                <button onclick="closeBulkModal()" class="p-2 rounded-full bg-slate-800 text-slate-300 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form onsubmit="handleBulkQuoteSubmit(event)" class="p-6 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <input type="text" required placeholder="Company / Institution Name" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm">
+                    <input type="email" required placeholder="Work Email Address" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <select class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-700">
+                        <option>10–25 Units (Tier 1 Volume)</option>
+                        <option>26–100 Units (Enterprise Fleet)</option>
+                        <option>100+ Units (Custom Tender)</option>
+                    </select>
+                    <select id="bulk-currency-display" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-mono text-slate-700">
+                        <option value="USD">Quote in USD ($)</option>
+                        <option value="KES">Quote in KES (KSh)</option>
+                        <option value="EUR">Quote in EUR (€)</option>
+                        <option value="GBP">Quote in GBP (£)</option>
+                        <option value="AED">Quote in AED</option>
+                        <option value="ZAR">Quote in ZAR (R)</option>
+                    </select>
+                </div>
+                <textarea rows="3" required placeholder="List required laptops, smartphones, laser printers, docking stations, or toner cartridges..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm"></textarea>
+                <button type="submit" class="w-full py-3 rounded-xl bg-cobalt-600 hover:bg-cobalt-700 text-white font-bold text-sm shadow-md">
+                    Submit B2B Proforma Request
+                </button>
+            </form>
+        </div>
+    </div>
 
-function activateAdminDashboard() {
-    document.getElementById("publicContainer").style.display = "none";
-    document.getElementById("adminContainer").style.display = "flex";
-    document.getElementById("mainNavbar").innerHTML = `
-        <span style="color:#2563eb; font-weight:bold;"><i class="fa fa-user-shield"></i> Admin Panel</span>
-        <a href="#" onclick="location.reload()" style="background:#2563eb; padding:6px 12px; border-radius:4px; margin-left:10px;"><i class="fa fa-sign-out-alt"></i> Logout</a>`;
-    renderAdminTables();
-}
-
-function switchAdminTab(tab) {
-    document.querySelectorAll('.admin-panel-card').forEach(el => el.style.display = 'none');
-    document.querySelectorAll('.admin-sidebar-menu li').forEach(el => el.classList.remove('active-admin-tab'));
-    document.getElementById(`panel-${tab}`).style.display = 'block';
-    event.currentTarget.classList.add('active-admin-tab');
-}
-
-function renderAdminTables() {
-    // Render Invoices Table
-    const invTable = document.getElementById("adminInvoiceTableBody");
-    invTable.innerHTML = "";
-    let grossSales = 0;
-
-    invoices.forEach(inv => {
-        if(inv.status === "Paid") grossSales += inv.amount;
-        invTable.innerHTML += `
-        <tr>
-            <td><b>${inv.id}</b></td>
-            <td>${inv.customer}</td>
-            <td>${inv.product}</td>
-            <td>${inv.salesRep}</td>
-            <td>KSh ${inv.amount.toLocaleString()}</td>
-            <td><span class="status-badge ${inv.status === 'Paid' ? 'status-success' : 'status-pending'}">${inv.status}</span></td>
-            <td>
-                <button class="action-btn btn-edit" onclick="editInvoice('${inv.id}')"><i class="fa fa-edit"></i> Edit</button>
-                <button class="action-btn btn-delete" onclick="deleteInvoice('${inv.id}')"><i class="fa fa-trash"></i> Delete</button>
-            </td>
-        </tr>`;
-    });
-
-    document.getElementById("revenueGrossSales").innerText = "KSh " + grossSales.toLocaleString();
-
-    // Render Products Table
-    const prodTable = document.getElementById("adminProductsTableBody");
-    prodTable.innerHTML = "";
-    products.forEach(p => {
-        prodTable.innerHTML += `<tr><td><b>${p.name}</b></td><td>${p.category}</td><td>${p.price}</td><td><span class="status-badge ${p.inStock ? 'status-success':'status-pending'}">${p.inStock ? 'In Stock':'Out of Stock'}</span></td></tr>`;
-    });
-
-    // Render Employees and Commissions Table
-    const empTable = document.getElementById("adminEmployeesTableBody");
-    const commTable = document.getElementById("adminCommissionTableBody");
-    empTable.innerHTML = ""; commTable.innerHTML = "";
-    let totalComm = 0;
-    
-    employees.forEach(e => {
-        const salesVolume = invoices
-            .filter(i => i.salesRep === e.name && i.status === "Paid")
-            .reduce((sum, i) => sum + i.amount, 0);
-        const commissionEarned = (salesVolume * e.rate) / 100;
-        totalComm += commissionEarned;
-
-        empTable.innerHTML += `<tr><td><b>${e.name}</b></td><td>${e.role}</td><td>${e.rate}%</td></tr>`;
-        commTable.innerHTML += `<tr><td><b>${e.name}</b></td><td>${e.role}</td><td>KSh ${salesVolume.toLocaleString()}</td><td>${e.rate}%</td><td style="color:#137333; font-weight:bold;">KSh ${commissionEarned.toLocaleString()}</td></tr>`;
-    });
-
-    document.getElementById("revenueCommissionsPaid").innerText = "KSh " + totalComm.toLocaleString();
-}
-
-/* Invoice Operations */
-function openInvoiceModal(invId = null) {
-    const repSelect = document.getElementById("invSalesRep");
-    repSelect.innerHTML = employees.map(e => `<option value="${e.name}">${e.name}</option>`).join("");
-
-    if(invId) {
-        const inv = invoices.find(i => i.id === invId);
-        document.getElementById("invoiceModalTitle").innerText = "Edit Invoice (" + inv.id + ")";
-        document.getElementById("invId").value = inv.id;
-        document.getElementById("invCustomer").value = inv.customer;
-        document.getElementById("invProduct").value = inv.product;
-        document.getElementById("invSalesRep").value = inv.salesRep;
-        document.getElementById("invAmount").value = inv.amount;
-        document.getElementById("invStatus").value = inv.status;
-    } else {
-        document.getElementById("invoiceModalTitle").innerText = "Create Invoice";
-        document.getElementById("invoiceForm").reset();
-        document.getElementById("invId").value = "";
-    }
-    document.getElementById("invoiceModal").style.display = "flex";
-}
-
-function editInvoice(id) { openInvoiceModal(id); }
-
-function deleteInvoice(id) {
-    if(confirm(`Delete invoice ${id}?`)) {
-        invoices = invoices.filter(i => i.id !== id);
-        renderAdminTables();
-    }
-}
-
-document.getElementById("invoiceForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const id = document.getElementById("invId").value;
-    const customer = document.getElementById("invCustomer").value;
-    const product = document.getElementById("invProduct").value;
-    const salesRep = document.getElementById("invSalesRep").value;
-    const amount = parseFloat(document.getElementById("invAmount").value);
-    const status = document.getElementById("invStatus").value;
-
-    if(id) {
-        const index = invoices.findIndex(i => i.id === id);
-        if(index !== -1) { invoices[index] = { id, customer, product, salesRep, amount, status }; }
-    } else {
-        const newId = `INV-${1000 + invoices.length + 1}`;
-        invoices.push({ id: newId, customer, product, salesRep, amount, status });
-    }
-
-    renderAdminTables();
-    closeModal("invoiceModal");
-});
-
-/* Product Operations */
-function openAddProductModal(){ document.getElementById("addProductModal").style.display = "flex"; }
-
-document.getElementById("addProductForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const name = document.getElementById("addProdName").value;
-    const cat = document.getElementById("addProdCat").value;
-    const price = document.getElementById("addProdPrice").value;
-    const brand = document.getElementById("addProdBrand").value || "Generic";
-    const condition = document.getElementById("addProdCond").value;
-    const img = document.getElementById("addProdImage").value || "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=1000";
-
-    const newId = products.length + 1;
-    products.push({ id: newId, name, category: cat, brand, condition, warranty: "1 Year", rating: 5, price: `KSh ${parseInt(price).toLocaleString()}`, rawPrice: parseInt(price), inStock: true, images: [img] });
-    renderProducts(products);
-    renderAdminTables();
-    closeModal("addProductModal");
-});
-
-/* Filters */
-function applyFilters() {
-    const kw = document.getElementById("filterKeyword").value.toLowerCase();
-    const cat = document.getElementById("filterCategory").value;
-    const minPrice = parseFloat(document.getElementById("filterMinPrice").value) || 0;
-    const maxPrice = parseFloat(document.getElementById("filterMaxPrice").value) || Infinity;
-    const brand = document.getElementById("filterBrand").value;
-    const condition = document.getElementById("filterCondition").value;
-    const warranty = document.getElementById("filterWarranty").value;
-    const inStockOnly = document.getElementById("filterInStockOnly").checked;
-
-    const filtered = products.filter(p => {
-        const matchesKw = p.name.toLowerCase().includes(kw);
-        const matchesCat = cat === "All" || p.category === cat;
-        const matchesPrice = p.rawPrice >= minPrice && p.rawPrice <= maxPrice;
-        const matchesBrand = brand === "All" || p.brand === brand;
-        const matchesCond = condition === "All" || p.condition === condition;
-        const matchesWarranty = warranty === "All" || p.warranty === warranty;
-        const matchesStock = !inStockOnly || p.inStock;
-
-        return matchesKw && matchesCat && matchesPrice && matchesBrand && matchesCond && matchesWarranty && matchesStock;
-    });
-
-    renderProducts(filtered);
-}
-
-function resetFilters() {
-    document.getElementById("filterKeyword").value = "";
-    document.getElementById("filterCategory").value = "All";
-    document.getElementById("filterMinPrice").value = "";
-    document.getElementById("filterMaxPrice").value = "";
-    document.getElementById("filterBrand").value = "All";
-    document.getElementById("filterCondition").value = "All";
-    document.getElementById("filterWarranty").value = "All";
-    document.getElementById("filterInStockOnly").checked = false;
-    renderProducts(products);
-}
-
-function topSearch() {
-    const val = document.getElementById("topSearchBar").value.toLowerCase();
-    const filtered = products.filter(p => p.name.toLowerCase().includes(val));
-    renderProducts(filtered);
-}
-
-renderProducts(products);
-</script>
+    <script src="script.js"></script>
 </body>
 </html>
