@@ -1,3 +1,25 @@
+// Theme: light / dark, remembered in this browser
+(function () {
+    const root = document.documentElement;
+    const button = document.getElementById('theme-toggle');
+    const key = 'voltgrid-theme';
+    function apply(theme) {
+        root.classList.toggle('dark', theme === 'dark');
+        root.classList.toggle('light', theme === 'light');
+        button.textContent = theme === 'dark' ? '☀️' : '🌙';
+        button.title = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+        button.setAttribute('aria-label', button.title);
+    }
+    let saved = null;
+    try { saved = localStorage.getItem(key); } catch (e) {}
+    apply(saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+    button.addEventListener('click', () => {
+        const next = root.classList.contains('dark') ? 'light' : 'dark';
+        apply(next);
+        try { localStorage.setItem(key, next); } catch (e) {}
+    });
+})();
+
 // --- MULTI-CURRENCY CONFIGURATION & LIVE RATES (BASE: 1.00 USD) ---
 const defaultCurrencies = {
     USD: { code: 'USD', symbol: '$', name: 'US Dollar', rate: 1.00, decimals: 2 },
